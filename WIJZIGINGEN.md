@@ -2,6 +2,12 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.01b - MPU6050 op I2C0, tips voor de emulator
+
+- De MPU6050 op GP4/GP5 hoort bij I2C0, niet bij I2C1. Gebruik `I2C(0, sda=Pin(4), scl=Pin(5))`; met `I2C(1, ...)` geeft de Pico "bad SCL pin". De cursuspagina en `pico/mpu6050.py` zijn verbeterd. De pinnen blijven hetzelfde.
+- `pico/mpu6050.py` werkt nu ook in de emulator (Velxio): daar blijft `i2c.scan()` leeg, terwijl de sensor wel antwoordt. Zit er echt geen sensor, dan krijg je nog steeds een duidelijke foutmelding.
+- Cursuspagina, week 7: een tip over de emulator bij de Pico-opdrachten. Velxio loopt ongeveer half zo snel als een echte Pico, en "geen echo" van de HC-SR04 test je door de ECHO-draad los te halen.
+
 ## 2026.12.01 - week 7: bello.tijd(), meten tijdens bewegen, doolhof met doodlopende gang
 
 - Nieuw op het API-kaartje: `bello.tijd()` geeft de simulatietijd in seconden sinds de start (handig voor logboeken), en `bello.bij_elke_stap(functie, elke)` roept je functie elke `elke` seconden aan, ook terwijl Bello loopt, draait of wacht. Zo kun je meten tijdens een beweging. `bello.bij_elke_stap(None)` zet het weer uit. Laat je Bello binnen die functie bewegen, dan krijg je een duidelijke foutmelding.

@@ -1472,7 +1472,7 @@ import time, struct
 
 i2c = I2C(0, sda=Pin(0), scl=Pin(1), freq=400_000)
 MPU = 0x68
-print("Gevonden I2C-adressen:", [hex(a) for a in i2c.scan()])
+print("Gevonden I2C-adressen:", [hex(a) for a in i2c.scan()])   # in Velxio blijft dit leeg; lezen werkt daar wel
 
 i2c.writeto_mem(MPU, 0x6B, b"\x00")          # sensor wakker maken
 
@@ -1496,7 +1496,7 @@ while True:
     print(f"kantelhoek: {kantel:+.1f} graden")
     time.sleep(0.1)</code></pre>
 
-  <div class="proef"><b>Proef 4 — sim2real:</b> monteer de MPU6050 op de romp van de fysieke Bello en lees hem uit met de kant-en-klare module <code>pico/mpu6050.py</code> (I2C1 op GP4/GP5)
+  <div class="proef"><b>Proef 4 — sim2real:</b> monteer de MPU6050 op de romp van de fysieke Bello en lees hem uit met de kant-en-klare module <code>pico/mpu6050.py</code> (I2C0 op GP4/GP5)
     en log de kantelhoek terwijl de docent hem laat lopen (hergebruik je logger van week 6).
     Vergelijk de plot met je sim-meting uit Proef 2: zelfde patroon? Grotere of kleinere
     uitslagen? Noem twee oorzaken van het verschil (speling, wrijving, traagheid van echte
@@ -1826,7 +1826,7 @@ plt.show()</code></pre>
   <div class="letop"><b>Goed om te weten voor alle Pico-opdrachten:</b>
     <ul>
       <li>Pinnen van het bordje: ogen GP15 en GP14, noodstop GP16, knoppen GP17 t/m GP20, HC-SR04 TRIG GP2 en
-          ECHO GP3, potmeter GP26, staart-servo GP11, IMU op I2C1 (GP4/GP5). De HC-SR04, de potmeter en de
+          ECHO GP3, potmeter GP26, staart-servo GP11, IMU op GP4/GP5 (I2C0: <code>I2C(0, sda=Pin(4), scl=Pin(5))</code>). De HC-SR04, de potmeter en de
           staart-servo voeg je in de emulator zelf toe.</li>
       <li>De twee oog-LED's zijn <b>eenkleurig</b>. "Rode ogen" kan dus niet: maak er een knipperpatroon van,
           of spreek af dat het ene oog groen en het andere rood is (in de emulator kun je een LED een kleur geven).</li>
@@ -1835,6 +1835,11 @@ plt.show()</code></pre>
       <li>Een dict heeft in MicroPython geen vaste volgorde. Een test die daarop rekent, faalt alleen op de Pico.</li>
       <li>Wacht niet met lange <code>sleep</code>s als er ook een knop gelezen moet worden: lees de knoppen elke
           ongeveer 10 ms in je lus, en laat een functie als <code>bijwerken(nu)</code> de tijd bijhouden.</li>
+      <li>In de emulator (Velxio) loopt de Pico ongeveer half zo snel als in het echt, en elke <code>print</code> kost
+          er merkbaar tijd. Timing die krap is (bijvoorbeeld 60 ms tussen twee knoppen) kan daar anders uitpakken.
+          <code>i2c.scan()</code> blijft in de emulator leeg, terwijl de IMU wel antwoordt: controleer dus niet met
+          <code>scan()</code> of hij er is, maar vang de <code>OSError</code> van het lezen op. "Geen echo" van de
+          HC-SR04 test je door de ECHO-draad los te halen; de schuif gaat niet lager dan 2 cm.</li>
     </ul></div>
 
   <details><summary><b>10 · Waakhond</b> — <code>bello_waakhond.py</code></summary>

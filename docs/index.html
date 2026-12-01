@@ -1611,7 +1611,9 @@ plt.show()</code></pre>
 
   <h4>Pico-opdrachten <span class="tag pico">PICO</span></h4>
   <p>In de Pico-emulator, of op een echte Pico met de verdiepingskist. De Pico stuurt de virtuele Bello
-     aan met commando's, zoals in week 6.</p>
+     aan met commando's, zoals in week 6. De afstandssensor (HC-SR04, opdracht 11) en de potmeter
+     (opdracht 17) zitten niet in het Bello-startproject: voeg ze in de emulator zelf toe via de
+     onderdelenlijst en sluit ze aan. Bij de HC-SR04 stel je de afstand in met een schuifje.</p>
   <table>
     <tr><th>Nr</th><th>Opdracht</th><th>Wat je bouwt</th><th>Randgeval in je demo</th></tr>
     <tr><td>11</td><td><b>Afstandsbewaker</b></td><td>Een afstandssensor op de Pico; de ogen kleuren groen, oranje of rood, en bij rood stuurt de Pico Bello een stopcommando.</td><td>De sensor geeft geen antwoord (time-out): ogen knipperen en Bello stopt voor de zekerheid.</td></tr>
@@ -1895,6 +1897,7 @@ while robot.step(timestep) != -1:
     <tr><td>Oefenpoot-frame (3D-print heup + knie) met 2 hobbyservo's SG90/MG90S en gradenboog</td><td>3</td><td>Verdieping 1 (servo's, class <code>Poot</code>, Proef 3)</td></tr>
     <tr><td>IMU-module MPU6050 (I²C)</td><td>3</td><td>Verdieping 2 (I²C, Proef 4)</td></tr>
     <tr><td>Afstandssensor (HC-SR04 of VL53L0X), powerbank</td><td>2</td><td>Pico-opdrachten op een echte Pico</td></tr>
+    <tr><td>Potmeter 10 kΩ lineair (breadboard-uitvoering)</td><td>3</td><td>Pico-opdracht 17 (ADC) op een echte Pico</td></tr>
   </table>
   <h3>Klassikaal (de fysieke Bello)</h3>
   <ul>

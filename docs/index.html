@@ -177,8 +177,8 @@
         <td>De echte Bello komt erbij: een Raspberry Pi Pico (in de browser-emulator) met LED-ogen en
             noodstop die Bello commando's stuurt. Oefenpoot, IMU en datalogger als verdieping.</td></tr>
     <tr><td><b>3. Zelf laten lopen</b> <span class="tag webots">WEBOTS</span>+<span class="tag max">FYSIEKE MAX</span></td><td>7–10</td>
-        <td>Het project "Maak Bello slimmer" in viertallen (week 7 en 8): Bello iets nieuws leren in
-            Webots (SIM), via de Pico (PICO) of met metingen (MEET). Week 9 assessment, week 10
+        <td>Het project "Maak Bello slimmer" in viertallen (week 7 en 8): één van 24 opdrachten, gekozen via
+            Blackboard: in Webots, met de Pico of met metingen. Week 9 assessment, week 10
             herkansing.</td></tr>
   </table>
 
@@ -195,7 +195,7 @@
     <tr><td><b>4</b></td><td>Functies, parameters, <code>return</code></td><td>Leer Bello nieuwe trucjes: je eigen commando's bovenop de API</td><td>PL <a href="https://www.spronck.net/pythonbook/pythonboek.pdf#page=53" target="_blank" rel="noopener" title="De Programmeursleerling, hoofdstuk 5 (pdf, pagina 53)">H5</a>+<a href="https://www.spronck.net/pythonbook/pythonboek.pdf#page=115" target="_blank" rel="noopener" title="De Programmeursleerling, hoofdstuk 8 (pdf, pagina 115)">H8</a></td><td>LU2</td></tr>
     <tr><td><b>5</b></td><td>Lists en tuples; dictionary als opzoektabel</td><td>Een show als list; motorkap open: losse gewrichten sturen</td><td>PL <a href="https://www.spronck.net/pythonbook/pythonboek.pdf#page=151" target="_blank" rel="noopener" title="De Programmeursleerling, hoofdstuk 10 (pdf, pagina 151)">H10–13</a></td><td>LU1, LU3</td></tr>
     <tr><td><b>6</b></td><td>Een class herkennen; <code>try</code>/<code>except</code></td><td><b>De echte Bello en de Pico:</b> LED-ogen, noodstop, commando's naar Bello · Proef 1 · verdieping: oefenpoot, IMU, datalogger</td><td>Pico <a href="https://amjiw.github.io/bello-omgeving/boeken/pico.pdf#page=8" target="_blank" rel="noopener" title="Get Started with MicroPython on Raspberry Pi Pico, hoofdstuk 1 (pdf, pagina 8)">H1–4</a> · PL <a href="https://www.spronck.net/pythonbook/pythonboek.pdf#page=229" target="_blank" rel="noopener" title="De Programmeursleerling, hoofdstuk 17 (pdf, pagina 229)">H17</a>, <a href="https://www.spronck.net/pythonbook/pythonboek.pdf#page=257" target="_blank" rel="noopener" title="De Programmeursleerling, hoofdstuk 20 (pdf, pagina 257)">H20</a></td><td>LU3, LU4</td></tr>
-    <tr><td><b>7</b></td><td colspan="2">Project "Maak Bello slimmer" — bouwen (1): spoor kiezen, plan in drie zinnen, bouwen</td><td>—</td><td>LU6</td></tr>
+    <tr><td><b>7</b></td><td colspan="2">Project "Maak Bello slimmer" — bouwen (1): opdracht kiezen (24 opdrachten, via Blackboard), plan in drie zinnen, bouwen</td><td>—</td><td>LU6</td></tr>
     <tr><td><b>8</b></td><td colspan="2">Project — bouwen (2), generale repetitie, inleveren</td><td>—</td><td>LU6</td></tr>
     <tr><td><b>9</b></td><td colspan="2"><b>Assessment:</b> demo, code-uitleg en individuele verdediging (25 min per viertal, drie uur voor zes teams)</td><td>—</td><td>alle</td></tr>
     <tr><td><b>10</b></td><td colspan="2">Herkansing</td><td>—</td><td>—</td></tr>
@@ -221,7 +221,7 @@
           exceptions; bestanden en CSV als verdieping.</li>
       <li><b>LU4</b> — je herkent een class en stuurt digitale in- en uitgangen van de Raspberry Pi Pico aan
           (servo's en een I²C-sensor als verdieping).</li>
-      <li><b>LU5</b> — (MEET-spoor of verdieping) je meet, logt en interpreteert gegevens van een lopend
+      <li><b>LU5</b> — (meetopdracht of verdieping) je meet, logt en interpreteert gegevens van een lopend
           mechatronisch systeem en vergelijkt simulatie met werkelijkheid (sim2real).</li>
       <li><b>LU6</b> — je plant, bouwt, test en verantwoordt zelfstandig een klein mechatronica-project, licht je
           eigen code mondeling toe en past die live aan.</li>
@@ -466,7 +466,7 @@ bello.zit()</code></pre></li>
   <div class="letop"><b>Klaar als:</b> A1 en B1 werken en een ander tweetal heeft ze gezien (vinkje). De rest is
     voor wie tijd over heeft.</div>
   <div class="maxlink"><b>Onder de motorkap:</b> als jij <code>bello.loop(3)</code> typt, speelt de
-    Bello-API een looppatroon af dat óók op de echte Bello draait. In het project (week 8, SIM-spoor) schrijf je dat patroon
+    Bello-API een looppatroon af dat óók op de echte Bello draait. In het project (week 7–8, verdieping bij een Webots-opdracht) schrijf je dat patroon
     zelf — dan heb je de API niet meer nodig.</div>
 </section>
 
@@ -1381,7 +1381,7 @@ bello.zeg("Hallo vanaf de Pico!")</code></pre>
   <div class="letop"><b>Klaar als:</b> A1 en B1 werken en een ander tweetal heeft ze gezien (vinkje). De rest is
     voor wie tijd over heeft, net als de verdiepingen hieronder.</div>
 
-  <h3>Verdieping voor wie klaar is (optioneel, ook bruikbaar als projectspoor)</h3>
+  <h3>Verdieping voor wie klaar is (optioneel, ook bruikbaar in het project)</h3>
   <details><summary>Verdieping 1 — de oefenpoot: een echte servo aansturen en een class ervoor schrijven</summary>
   <p>Bij de docent liggen een paar 3D-geprinte oefenpoten (heup + knie, twee hobbyservo's, zelfde
      geometrie als Bello's echte poten) met een echte Pico. Een servo stuur je met PWM op 50 Hz: de
@@ -1505,7 +1505,7 @@ while True:
   <details><summary>Verdieping 3 — een datalogger: metingen naar een CSV-bestand en plotten</summary>
   <p>Bello houdt een dagboek bij: terwijl hij loopt, schrijf je de kantelhoek regel voor regel naar
      een CSV-bestand met <code>with open(...)</code>, en daarna plot je het met <code>matplotlib</code>.
-     Dit is het gereedschap voor het MEET-spoor van het project.</p>
+     Dit is het gereedschap voor de meetopdrachten van het project.</p>
 <span class="codetitel">verdieping — sim_logger.py (Webots): loggen terwijl Bello loopt</span>
 <pre><code>from max_api import Bello
 
@@ -1569,37 +1569,74 @@ plt.show()</code></pre>
   </div>
   <p>Vanaf nu is het practicum bouwtijd. Twee tweetallen vormen samen een team van vier, de docent
      loopt rond, en de AI-tutor is je eerste hulplijn bij foutmeldingen. Verdeel het werk in twee
-     delen die elk tweetal bouwt en die samen één demo vormen. Kies in het eerste half uur je spoor en
+     delen die elk tweetal bouwt en die samen één demo vormen. Kies in het eerste half uur je opdracht en
      schrijf in drie zinnen op wat Bello aan het eind moet kunnen; laat dat aan de docent zien
      voordat je begint te bouwen.</p>
   <h3>Het project (teams van vier)</h3>
-  <p>Kies één van de sporen; ze tellen even zwaar. MEET is er voor wie de datalogger-verdieping leuk vond.</p>
+  <p>Er zijn <b>24 opdrachten</b>, even groot en even moeilijk. Elk team doet er één, en
+     binnen een klas doet elk team een andere opdracht.</p>
+  <div class="opdracht"><b>Zo kies je je opdracht (in Blackboard):</b>
+    <ul>
+      <li>Ga in Blackboard naar <b>Groepen → Projectopdracht week 7</b>. Elke opdracht is daar een groep
+          met plek voor vier studenten.</li>
+      <li>Kies eerst met je team welke opdracht jullie willen, en schrijf je dan alle vier in
+          dezelfde groep in. Wie het eerst kiest, heeft hem: een volle groep is weg.</li>
+      <li>Zet een tweede en derde keus klaar, voor als jullie eerste keus al bezet is.</li>
+    </ul>
+  </div>
+  <p><b>Eisen die voor elke opdracht gelden:</b></p>
+  <ul>
+    <li>Minstens drie eigen functies met parameters, of een class met methodes.</li>
+    <li>Een list of dict waarin het gedrag of de metingen staan, dus niet alles uitgeschreven in losse regels.</li>
+    <li>Nette foutafhandeling (<code>try</code>/<code>except</code>) op minstens één plek waar het echt mis kan gaan.</li>
+    <li>Het <b>randgeval</b> uit de tabel laat je in je demo zien: het programma loopt niet vast en zegt wat er aan de hand is.</li>
+    <li>Bij een meetopdracht ook: CSV-bestand, een programma dat het inleest, statistiek (gemiddelde en
+        spreiding), een plot en een conclusie in drie zinnen.</li>
+  </ul>
+
+  <h4>Webots-opdrachten <span class="tag webots">WEBOTS</span></h4>
   <table>
-    <tr><th>Spoor</th><th>Opdracht</th><th>Minimale eisen</th></tr>
-    <tr>
-      <td><b>SIM</b> <span class="tag webots">WEBOTS</span></td>
-      <td>Geef Bello nieuw gedrag in Webots: autonoom een parcours door met de afstandssensor, een
-          dans op commando, een "waakhond" die reageert op wat hij ziet, of (verdieping) een eigen
-          looppatroon zonder de Bello-API.</td>
-      <td>Eigen functies met parameters, gedrag uit een list of dict, nette foutafhandeling
-          (<code>try</code>/<code>except</code>) op minstens één plek.</td>
-    </tr>
-    <tr>
-      <td><b>PICO</b> <span class="tag pico">PICO</span></td>
-      <td>Een Pico-programma (in de emulator, of op een echte Pico met de verdiepingskist) dat Bello
-          bestuurt: een afstandsbewaker die de ogen laat knipperen en Bello laat stoppen, een
-          staart-servo die kwispelt op commando, of een oefenpoot-demo met loopcyclus en noodstop.</td>
-      <td>Functies of een class voor de aansturing, gedrag uit een list of dict, nette begrenzing
-          van hoeken, werkende noodstop.</td>
-    </tr>
-    <tr>
-      <td><b>MEET</b> (verdieping) <span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td>
-      <td>Onderzoek een meetvraag: hoe stabiel loopt Bello bij twee snelheden? Hoe verschilt de
-          kanteling in de sim van die van de echte Bello (IMU-verdieping)?</td>
-      <td>Logger met exceptions en nette CSV, programma dat inleest, statistiek berekent en plot;
-          meetplan vooraf en conclusie in 3 zinnen.</td>
-    </tr>
+    <tr><th>Nr</th><th>Opdracht</th><th>Wat Bello aan het eind kan</th><th>Randgeval in je demo</th></tr>
+    <tr><td>1</td><td><b>Patrouillehond</b></td><td>Loopt een route die in een list staat (stappen en draaihoeken) en meldt elk punt dat hij bereikt.</td><td>Er staat een obstakel midden op de route: hij stopt, gromt en loopt eromheen of terug.</td></tr>
+    <tr><td>2</td><td><b>Doolhofzoeker</b></td><td>Vindt zelf een weg door het parcours: lopen tot de afstand te klein wordt, dan links of rechts kiezen. Hij houdt zijn keuzes bij in een list.</td><td>Een doodlopend stuk: hij keert om en kiest de andere kant.</td></tr>
+    <tr><td>3</td><td><b>Dansschool</b></td><td>Kent minstens vier dansjes, opgeslagen als dict van naam naar een list met bewegingen. Je typt een dansnaam en hij danst hem.</td><td>Een onbekende dansnaam of een typfout: hij zegt welke dansjes hij wel kent.</td></tr>
+    <tr><td>4</td><td><b>Waakhond</b></td><td>Staat op wacht en meet steeds de afstand. Hij reageert in drie niveaus (kwispelen, grommen, blaffen); de grenzen staan in een dict.</td><td>Iets komt heel snel heel dichtbij: hij springt direct naar het hoogste niveau en deinst achteruit.</td></tr>
+    <tr><td>5</td><td><b>Commandotolk</b></td><td>Leest een tekstbestand met commando's (<code>loop 3</code>, <code>draai 90</code>, <code>blaf 2</code>) en voert ze regel voor regel uit.</td><td>Een regel met een fout erin, en een bestand dat niet bestaat: hij slaat de regel over met een melding en loopt niet vast.</td></tr>
+    <tr><td>6</td><td><b>Terugspoeler</b></td><td>Onthoudt elke beweging die je hem geeft in een list en loopt de route op commando precies terug naar het startpunt.</td><td>Terugspoelen als er nog niets is gebeurd, of twee keer achter elkaar.</td></tr>
+    <tr><td>7</td><td><b>Tamagotchi-Bello</b></td><td>Heeft honger, energie en humeur in een dict die elke ronde verandert. Met <code>voer()</code> en <code>aai()</code> zorg je voor hem; zijn gedrag hangt af van hoe hij zich voelt.</td><td>Een waarde zakt onder 0 of komt boven 100: begrenzen, en bij 0 energie gaat hij liggen.</td></tr>
+    <tr><td>8</td><td><b>Muurvolger</b></td><td>Loopt de hele rand van de arena rond met de afstandssensor en telt hoeveel hoeken hij heeft genomen.</td><td>Hij start vlak voor een muur, met zijn neus ertegen.</td></tr>
+    <tr><td>9</td><td><b>Hondenschool</b></td><td>Leert trucjes: per commando staat in een dict hoe groot de kans is dat hij gehoorzaamt. Elke beloning maakt die kans groter.</td><td>Een commando dat hij niet kent, en belonen terwijl hij niets goed deed.</td></tr>
+    <tr><td>10</td><td><b>Speurhond met kaart</b></td><td>Loopt een rooster van punten af, meet op elk punt de afstand vooruit en slaat dat op in een dict. Daarna print hij een kaartje van de arena.</td><td>Een punt dat hij niet kan bereiken omdat er een blok staat: dat punt komt als onbekend op de kaart.</td></tr>
   </table>
+
+  <h4>Pico-opdrachten <span class="tag pico">PICO</span></h4>
+  <p>In de Pico-emulator, of op een echte Pico met de verdiepingskist. De Pico stuurt de virtuele Bello
+     aan met commando's, zoals in week 6.</p>
+  <table>
+    <tr><th>Nr</th><th>Opdracht</th><th>Wat je bouwt</th><th>Randgeval in je demo</th></tr>
+    <tr><td>11</td><td><b>Afstandsbewaker</b></td><td>Een afstandssensor op de Pico; de ogen kleuren groen, oranje of rood, en bij rood stuurt de Pico Bello een stopcommando.</td><td>De sensor geeft geen antwoord (time-out): ogen knipperen en Bello stopt voor de zekerheid.</td></tr>
+    <tr><td>12</td><td><b>Kwispelstaart</b></td><td>Een staart-servo die kwispelt. De snelheid en uitslag per stemming staan in een dict; met een knop wissel je van stemming.</td><td>Een stemming met een te grote uitslag: de hoek wordt begrensd zodat de servo niet tegen zijn aanslag loopt.</td></tr>
+    <tr><td>13</td><td><b>Afstandsbediening</b></td><td>Knoppen voor vooruit, links, rechts en zit, die commando's naar Bello sturen. De noodstopknop wint altijd.</td><td>Twee knoppen tegelijk indrukken, en een knop die dendert (één druk telt maar één keer).</td></tr>
+    <tr><td>14</td><td><b>Morse-blaffer</b></td><td>Zet een tekst om in morse met een dict; een LED knippert de code en Bello blaft de letters mee.</td><td>Een teken dat niet in de morsetabel staat, zoals <code>é</code> of <code>?</code>.</td></tr>
+    <tr><td>15</td><td><b>Oefenpoot</b></td><td>Een class <code>Poot</code> die een loopcyclus uit een list met hoeken afspeelt op twee servo's, met noodstop.</td><td>De noodstop indrukken midden in een cyclus: de poot stopt direct in een veilige stand.</td></tr>
+    <tr><td>16</td><td><b>Kantelalarm</b></td><td>De MPU6050 meet hoe scheef het bordje staat. Boven een grens gaan de ogen rood en gaat Bello zitten.</td><td>De IMU is niet aangesloten: een nette melding in plaats van een crash.</td></tr>
+    <tr><td>17</td><td><b>Snelheidsknop</b></td><td>Een potmeter (ADC) bepaalt hoeveel stappen Bello loopt; de LED laat met zijn knippertempo zien welke stand je hebt gekozen.</td><td>De potmeter helemaal op 0 en helemaal open: geen stappen, en nooit meer dan het maximum.</td></tr>
+    <tr><td>18</td><td><b>Reactiespel</b></td><td>De ogen gaan op een willekeurig moment aan en de speler drukt zo snel mogelijk op de knop. De top 3 staat in een list; bij een nieuw record kwispelt Bello.</td><td>Te vroeg drukken, voordat de ogen aan zijn: dat telt als vals start.</td></tr>
+  </table>
+
+  <h4>Meetopdrachten <span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></h4>
+  <p>Voor wie de datalogger-verdieping leuk vond. Je meet in Webots, schrijft naar CSV en analyseert op de pc.</p>
+  <table>
+    <tr><th>Nr</th><th>Opdracht</th><th>Meetvraag</th><th>Randgeval in je demo</th></tr>
+    <tr><td>19</td><td><b>Staplengte</b></td><td>Hoe ver komt Bello met <code>loop(n)</code> voor n = 1 tot 8? Drie herhalingen per n, gemeten met <code>positie()</code>.</td><td>Het CSV-bestand ontbreekt of heeft een kapotte regel.</td></tr>
+    <tr><td>20</td><td><b>Draaien zonder schuiven</b></td><td>Hoeveel schuift Bello op als hij ter plaatse draait, bij 45, 90 en 180 graden?</td><td>Een meting waarbij hij omvalt of tegen iets aan loopt: herkennen en apart houden.</td></tr>
+    <tr><td>21</td><td><b>Stabiliteit</b></td><td>Hoeveel slingert de romp (<code>kantelhoek()</code>) bij rechtuit lopen en bij lopen met bochten?</td><td>De logger stopt halverwege: de data tot dat moment blijft bruikbaar.</td></tr>
+    <tr><td>22</td><td><b>Sensor onder de loep</b></td><td>Hoe nauwkeurig is <code>afstand()</code>? Vergelijk met de echte afstand tot het blok, berekend uit <code>positie()</code>.</td><td>De sensor ziet niets (geen obstakel binnen bereik).</td></tr>
+    <tr><td>23</td><td><b>Ritme van een stap</b></td><td>Hoe lang duurt één stap? Log <code>hoeken()</code> tijdens het lopen, plot de hoek van een paar gewrichten tegen de tijd en bepaal de staptijd.</td><td>Een gewrichtsnaam die niet in de dict staat.</td></tr>
+    <tr><td>24</td><td><b>Herhaalbaarheid</b></td><td>Komt Bello steeds op dezelfde plek uit? Loop vijf keer dezelfde route en vergelijk de eindposities in een spreidingsplot.</td><td>Een run die je halverwege afbreekt: die telt niet mee in de statistiek.</td></tr>
+  </table>
+
+  
   <div class="letop"><b>Tips:</b> begin klein en werkend: één kernfunctie foutloos is meer waard dan drie halve.
     Hergebruik je eigen weekcode: functies (week 4), lists en dicts (week 5), de Pico-code en try/except (week 6).
     Denk aan de randgevallen die de rubric beloont: noodstop, obstakel, ontbrekend logbestand.</div>
@@ -1633,8 +1670,8 @@ if __name__ == "__main__":
     poot.loop_cyclus(cyclus)</code></pre>
 
 
-  <details><summary>Verdieping voor het SIM-spoor — de API opzij, jouw eigen looppatroon</summary>
-  <p>Kies je het SIM-spoor, dan leg je de Bello-API weg en stuur je de gewrichten rechtstreeks aan,
+  <details><summary>Verdieping bij een Webots-opdracht — de API opzij, jouw eigen looppatroon</summary>
+  <p>Ben je klaar met je Webots-opdracht en wil je meer, dan leg je de Bello-API weg en stuur je de gewrichten rechtstreeks aan,
      zoals een roboticus dat doet. Elke poot krijgt een heuphoek
      <code>amplitude · sin(2πf·t + fase)</code>; bij een <i>trot</i> hebben diagonale poten dezelfde fase.
      Plot het patroon eerst (voorbeeld 1), zet het dan in een eigen controller (voorbeeld 2) en
@@ -1691,7 +1728,7 @@ while robot.step(timestep) != -1:
       <video controls loop muted playsinline preload="metadata">
         <source src="media/w9_trot.mp4" type="video/mp4">
       </video>
-      <figcaption>Doel van het SIM-spoor: Bello loopt in <b>Webots</b> op een zelfgeschreven
+      <figcaption>Doel van deze verdieping: Bello loopt in <b>Webots</b> op een zelfgeschreven
         sinus-gait (hier de gait van de Bello-API)</figcaption>
     </figure>
     <figure>
@@ -1705,7 +1742,7 @@ while robot.step(timestep) != -1:
 
   </details>
   <div class="maxlink"><b>Onder de motorkap:</b> jullie projecten vormen samen de hele pijplijn
-    van een echt robotproject: simuleren (SIM), aandrijven (FYSIEK) en meten/valideren (MEET).
+    van een echt robotproject: simuleren (Webots), aandrijven (Pico) en meten/valideren (meetopdrachten).
     Precies de drie dingen die nodig waren — en blijven — om Bello van simulatie naar de echte
     wereld te brengen.</div>
 </section>
@@ -1722,7 +1759,7 @@ while robot.step(timestep) != -1:
     <ul>
       <li>Alle code (<code>.py</code>-bestanden), met commentaar en jullie namen erin.</li>
       <li>Vijf regels reflectie per persoon: wat werkte meteen, wat niet, en hoe heb je dat gedebugd?</li>
-      <li>Alleen bij het MEET-spoor: logbestand + plot.</li>
+      <li>Alleen bij een meetopdracht: CSV-bestand + plot.</li>
     </ul>
   </div>
   <div class="letop"><b>Geen verslag.</b> De demo en je code zijn het bewijs; de vijf regels reflectie
@@ -1746,7 +1783,7 @@ while robot.step(timestep) != -1:
   <p>De beoordeling gebeurt met de <a href="#beoordeling">projectrubric (25 punten) en de
      presentatierubric (10 punten)</a>. De verdediging is individueel: kun je je eigen code niet
      uitleggen en aanpassen, dan geldt voor jou het plafond uit de eindrubric.</p>
-  <div class="letop"><b>Meenemen:</b> je laptop met de Bello-omgeving en je code; bij het PICO-spoor
+  <div class="letop"><b>Meenemen:</b> je laptop met de Bello-omgeving en je code; bij een Pico-opdracht
     met echte Pico de schakeling.</div>
 </section>
 
@@ -1790,10 +1827,10 @@ while robot.step(timestep) != -1:
   <h3>Dekking van de leeruitkomsten</h3>
   <table>
     <tr><th>Leeruitkomst</th><th>Waar aangetoond</th></tr>
-    <tr><td>LU1 basis-Python (variabelen, condities, herhaling)</td><td>code van het spoor; verdediging</td></tr>
+    <tr><td>LU1 basis-Python (variabelen, condities, herhaling)</td><td>code van de opdracht; verdediging</td></tr>
     <tr><td>LU2 functies &amp; abstractie</td><td>projectcode (functies / eigen laag)</td></tr>
     <tr><td>LU3 datastructuren, bestanden, exceptions</td><td>dict/list-gebruik; CSV-logger</td></tr>
-    <tr><td>LU4 OO + hardware (GPIO/ADC/PWM/I²C)</td><td>PICO-spoor; class herkennen; verdiepingen</td></tr>
+    <tr><td>LU4 OO + hardware (GPIO/ADC/PWM/I²C)</td><td>Pico-opdrachten; class herkennen; verdiepingen</td></tr>
     <tr><td>LU5 meten, loggen, sim2real</td><td>log + plot + conclusie</td></tr>
     <tr><td>LU6 project plannen, bouwen, verantwoorden</td><td>het geheel + presentatie</td></tr>
   </table>
@@ -1803,8 +1840,8 @@ while robot.step(timestep) != -1:
     <tr><td>Werkende demo (8)</td><td>demo faalt of is niet van eigen code</td>
         <td>kernfunctie werkt live, met kleine haperingen</td>
         <td>demo draait foutloos, inclusief randgevallen (noodstop, obstakel, lege log)</td></tr>
-    <tr><td>Eisen van het spoor (6)</td><td>minder dan de helft van de minimale eisen</td>
-        <td>minimale eisen van het spoor grotendeels aanwezig</td>
+    <tr><td>Eisen van de opdracht (6)</td><td>minder dan de helft van de minimale eisen</td>
+        <td>minimale eisen van de opdracht grotendeels aanwezig</td>
         <td>alle minimale eisen aantoonbaar af; uitbreiding daarbovenop</td></tr>
     <tr><td>Codekwaliteit (7)</td><td>geen structuur, gekopieerde code</td>
         <td>functies/classes met logische namen; constanten bij elkaar</td>
@@ -1857,7 +1894,7 @@ while robot.step(timestep) != -1:
     <tr><td>Raspberry Pi Pico (of Pico W) + micro-USB-kabel, breadboard, jumperdraadjes, LED's + 330 Ω, drukknoppen</td><td>3 sets</td><td>LED-ogen en noodstop op een echte Pico</td></tr>
     <tr><td>Oefenpoot-frame (3D-print heup + knie) met 2 hobbyservo's SG90/MG90S en gradenboog</td><td>3</td><td>Verdieping 1 (servo's, class <code>Poot</code>, Proef 3)</td></tr>
     <tr><td>IMU-module MPU6050 (I²C)</td><td>3</td><td>Verdieping 2 (I²C, Proef 4)</td></tr>
-    <tr><td>Afstandssensor (HC-SR04 of VL53L0X), powerbank</td><td>2</td><td>projectspoor PICO op een echte Pico</td></tr>
+    <tr><td>Afstandssensor (HC-SR04 of VL53L0X), powerbank</td><td>2</td><td>Pico-opdrachten op een echte Pico</td></tr>
   </table>
   <h3>Klassikaal (de fysieke Bello)</h3>
   <ul>

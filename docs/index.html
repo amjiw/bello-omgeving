@@ -1573,8 +1573,11 @@ plt.show()</code></pre>
      schrijf in drie zinnen op wat Bello aan het eind moet kunnen; laat dat aan de docent zien
      voordat je begint te bouwen.</p>
   <h3>Het project (teams van vier)</h3>
-  <p>Er zijn <b>24 opdrachten</b>, even groot en even moeilijk. Elk team doet er één, en
-     binnen een klas doet elk team een andere opdracht.</p>
+  <p>Er zijn <b>24 opdrachten</b>, even groot en even moeilijk: genoeg werk voor vier mensen in twee
+     practicumdagen. Elk team doet er één, en binnen een klas doet elk team een andere opdracht.</p>
+  <p>Elke opdracht levert een <b>module</b> op: een bestand met herbruikbare functies, zoals de
+     Bello-API er zelf ook een is. De beste modules komen volgend jaar in de Bello-bibliotheek, met
+     jullie namen erin. Volgende studenten bouwen dus verder op jullie code.</p>
   <div class="opdracht"><b>Zo kies je je opdracht (in Blackboard):</b>
     <ul>
       <li>Ga in Blackboard naar <b>Groepen → Projectopdracht week 7</b>. Elke opdracht is daar een groep
@@ -1584,92 +1587,456 @@ plt.show()</code></pre>
       <li>Zet een tweede en derde keus klaar, voor als jullie eerste keus al bezet is.</li>
     </ul>
   </div>
+
+  <h4>Wat elk team inlevert</h4>
+  <table>
+    <tr><th>Bestand</th><th>Wat erin staat</th></tr>
+    <tr><td><code>bello_&lt;onderwerp&gt;.py</code><br>(de module)</td>
+        <td>Minstens de functies uit je opdracht (of een class met die methodes). Elke functie heeft
+            parameters, een docstring met wat hij doet en wie hem schreef, en geeft zijn uitkomst
+            terug met <code>return</code>. <b>Geen</b> <code>print()</code>, <code>input()</code> of
+            globale variabelen in de module: alleen dan is hij herbruikbaar.<br>
+            De module maakt zelf geen Bello aan: een functie die Bello laat bewegen of meten krijgt
+            <code>bello</code> als eerste parameter, zoals <code>loop_naar(bello, x, y)</code>. Bij de
+            Pico krijgt een class of functie zijn pinnen mee als parameter. In de lijsten hieronder staat
+            die eerste parameter er niet steeds bij.</td></tr>
+    <tr><td><code>mijn_code.py</code> (Webots)<br>of <code>main.py</code> (Pico)</td>
+        <td>De demo: importeert de module en laat zien wat Bello kan. Alleen hier staan de prints,
+            de invoer en de volgorde van de show. Zet de module in Webots naast <code>mijn_code.py</code>;
+            in de Pico-emulator maak je er een nieuw bestand voor op het bord.</td></tr>
+    <tr><td><code>test_&lt;onderwerp&gt;.py</code></td>
+        <td>Minstens vijf <code>assert</code>s voor de functies die je zonder simulator of Pico kunt
+            testen (rekenen, omzetten, controleren). Draait in een paar seconden.</td></tr>
+    <tr><td><code>LEESMIJ.md</code></td>
+        <td>Per functie één regel: wat hij doet en een voorbeeld van een aanroep. Dit is de
+            handleiding voor de studenten van volgend jaar.</td></tr>
+  </table>
   <p><b>Eisen die voor elke opdracht gelden:</b></p>
   <ul>
-    <li>Minstens drie eigen functies met parameters, of een class met methodes.</li>
-    <li>Een list of dict waarin het gedrag of de metingen staan, dus niet alles uitgeschreven in losse regels.</li>
-    <li>Nette foutafhandeling (<code>try</code>/<code>except</code>) op minstens één plek waar het echt mis kan gaan.</li>
-    <li>Het <b>randgeval</b> uit de tabel laat je in je demo zien: het programma loopt niet vast en zegt wat er aan de hand is.</li>
-    <li>Bij een meetopdracht ook: CSV-bestand, een programma dat het inleest, statistiek (gemiddelde en
-        spreiding), een plot en een conclusie in drie zinnen.</li>
+    <li>De <b>kernfuncties</b> uit je opdracht werken, met precies die namen. Eigen extra functies mag altijd.</li>
+    <li>Een list of dict waarin het gedrag, de instellingen of de metingen staan.</li>
+    <li>Nette foutafhandeling (<code>try</code>/<code>except</code>) op een plek waar het echt mis kan
+        gaan, en het <b>randgeval</b> uit je opdracht in de demo: het programma loopt niet vast en zegt
+        wat er aan de hand is.</li>
+    <li><b>Iedereen is eigenaar van minstens twee kernfuncties</b>; zijn naam staat in de docstring. In
+        week 9 leg je die functies uit en pas je er één ter plekke aan.</li>
+    <li>De <b>uitbreiding</b> is nodig voor de hoogste score bij "Eisen van de opdracht" in de rubric.</li>
+    <li>Bij een meetopdracht ook: CSV-bestand, statistiek (gemiddelde en spreiding), een plot en een
+        conclusie in drie zinnen.</li>
   </ul>
+  <div class="letop"><b>Extra wereld nodig?</b> Opdracht 2 gebruikt het <a href="https://amjiw.github.io/bello-omgeving/werelden/doolhof.wbt" download>doolhof</a>,
+    opdracht 1 en 9 het <a href="https://amjiw.github.io/bello-omgeving/werelden/obstakelveld.wbt" download>obstakelveld</a>. Zet het bestand in
+    <code>bello-omgeving\wereld\worlds\</code>, zet in <code>.env</code> de regel
+    <code>MAX_WERELD=doolhof.wbt</code> (of <code>obstakelveld.wbt</code>) en start opnieuw met
+    <code>stoppen.cmd</code> en <code>starten.cmd</code>. Terug naar de gewone wereld:
+    <code>MAX_WERELD=max_wereld.wbt</code>. Bello start overal op dezelfde plek, met zijn neus naar +x.</div>
+
+  <h4>Overzicht</h4>
+  <table>
+    <tr><th>Nr</th><th>Opdracht</th><th>Module</th><th>Bibliotheekdeel</th><th>Omgeving</th></tr>
+    <tr><td>1</td><td>Patrouillehond</td><td><code>bello_navigatie.py</code></td><td>navigatie</td><td><span class="tag webots">WEBOTS</span> obstakelveld</td></tr>
+    <tr><td>2</td><td>Doolhofzoeker</td><td><code>bello_doolhof.py</code></td><td>navigatie</td><td><span class="tag webots">WEBOTS</span> doolhof</td></tr>
+    <tr><td>3</td><td>Choreograaf</td><td><code>bello_choreografie.py</code></td><td>gedrag</td><td><span class="tag webots">WEBOTS</span></td></tr>
+    <tr><td>4</td><td>Commandotolk</td><td><code>bello_tolk.py</code></td><td>gedrag</td><td><span class="tag webots">WEBOTS</span></td></tr>
+    <tr><td>5</td><td>Terugspoeler</td><td><code>bello_geheugen.py</code></td><td>gedrag</td><td><span class="tag webots">WEBOTS</span></td></tr>
+    <tr><td>6</td><td>Tamagotchi-Bello</td><td><code>bello_toestand.py</code></td><td>gedrag</td><td><span class="tag webots">WEBOTS</span></td></tr>
+    <tr><td>7</td><td>Muurvolger</td><td><code>bello_muur.py</code></td><td>navigatie</td><td><span class="tag webots">WEBOTS</span></td></tr>
+    <tr><td>8</td><td>Hondenschool</td><td><code>bello_leren.py</code></td><td>gedrag</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>9</td><td>Speurhond met kaart</td><td><code>bello_kaart.py</code></td><td>navigatie</td><td><span class="tag webots">WEBOTS</span> obstakelveld</td></tr>
+    <tr><td>10</td><td>Waakhond</td><td><code>bello_waakhond.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> HC-SR04</td></tr>
+    <tr><td>11</td><td>Kwispelstaart</td><td><code>bello_staart.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> servo</td></tr>
+    <tr><td>12</td><td>Afstandsbediening</td><td><code>bello_knoppen.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> knoppen</td></tr>
+    <tr><td>13</td><td>Morse-blaffer</td><td><code>bello_signalen.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> LED + knop</td></tr>
+    <tr><td>14</td><td>Oefenpoot</td><td><code>bello_poot.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> 2 servo's</td></tr>
+    <tr><td>15</td><td>Kantelalarm</td><td><code>bello_imu.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> MPU6050</td></tr>
+    <tr><td>16</td><td>Draaiknop-besturing</td><td><code>bello_analoog.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> potmeter</td></tr>
+    <tr><td>17</td><td>Reactiespel</td><td><code>bello_spel.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> LED + knop</td></tr>
+    <tr><td>18</td><td>Veiligheidsbewaker</td><td><code>bello_veiligheid.py</code></td><td>pico</td><td><span class="tag pico">PICO</span> LED's + knoppen</td></tr>
+    <tr><td>19</td><td>Staplengte kalibreren</td><td><code>bello_kalibratie.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>20</td><td>Draaien zonder schuiven</td><td><code>bello_draaicorrectie.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>21</td><td>Stabiliteit</td><td><code>bello_stabiliteit.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>22</td><td>Sensor onder de loep</td><td><code>bello_sensorcheck.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>23</td><td>Ritme van een stap</td><td><code>bello_gang.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+    <tr><td>24</td><td>Herhaalbaarheid</td><td><code>bello_herhaal.py</code></td><td>meten</td><td><span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></td></tr>
+  </table>
+  <p>Klik hieronder op een opdracht voor de kernfuncties, de demo, de uitbreiding en het randgeval.</p>
 
   <h4>Webots-opdrachten <span class="tag webots">WEBOTS</span></h4>
-  <table>
-    <tr><th>Nr</th><th>Opdracht</th><th>Wat Bello aan het eind kan</th><th>Randgeval in je demo</th></tr>
-    <tr><td>1</td><td><b>Patrouillehond</b></td><td>Loopt een route die in een list staat (stappen en draaihoeken) en meldt elk punt dat hij bereikt.</td><td>Er staat een obstakel midden op de route: hij stopt, gromt en loopt eromheen of terug.</td></tr>
-    <tr><td>2</td><td><b>Doolhofzoeker</b></td><td>Vindt zelf een weg door het parcours: lopen tot de afstand te klein wordt, dan links of rechts kiezen. Hij houdt zijn keuzes bij in een list.</td><td>Een doodlopend stuk: hij keert om en kiest de andere kant.</td></tr>
-    <tr><td>3</td><td><b>Dansschool</b></td><td>Kent minstens vier dansjes, opgeslagen als dict van naam naar een list met bewegingen. Je typt een dansnaam en hij danst hem.</td><td>Een onbekende dansnaam of een typfout: hij zegt welke dansjes hij wel kent.</td></tr>
-    <tr><td>4</td><td><b>Waakhond</b></td><td>Staat op wacht en meet steeds de afstand. Hij reageert in drie niveaus (kwispelen, grommen, blaffen); de grenzen staan in een dict.</td><td>Iets komt heel snel heel dichtbij: hij springt direct naar het hoogste niveau en deinst achteruit.</td></tr>
-    <tr><td>5</td><td><b>Commandotolk</b></td><td>Leest een tekstbestand met commando's (<code>loop 3</code>, <code>draai 90</code>, <code>blaf 2</code>) en voert ze regel voor regel uit.</td><td>Een regel met een fout erin, en een bestand dat niet bestaat: hij slaat de regel over met een melding en loopt niet vast.</td></tr>
-    <tr><td>6</td><td><b>Terugspoeler</b></td><td>Onthoudt elke beweging die je hem geeft in een list en loopt de route op commando precies terug naar het startpunt.</td><td>Terugspoelen als er nog niets is gebeurd, of twee keer achter elkaar.</td></tr>
-    <tr><td>7</td><td><b>Tamagotchi-Bello</b></td><td>Heeft honger, energie en humeur in een dict die elke ronde verandert. Met <code>voer()</code> en <code>aai()</code> zorg je voor hem; zijn gedrag hangt af van hoe hij zich voelt.</td><td>Een waarde zakt onder 0 of komt boven 100: begrenzen, en bij 0 energie gaat hij liggen.</td></tr>
-    <tr><td>8</td><td><b>Muurvolger</b></td><td>Loopt de hele rand van de arena rond met de afstandssensor en telt hoeveel hoeken hij heeft genomen.</td><td>Hij start vlak voor een muur, met zijn neus ertegen.</td></tr>
-    <tr><td>9</td><td><b>Hondenschool</b></td><td>Leert trucjes: per commando staat in een dict hoe groot de kans is dat hij gehoorzaamt. Elke beloning maakt die kans groter.</td><td>Een commando dat hij niet kent, en belonen terwijl hij niets goed deed.</td></tr>
-    <tr><td>10</td><td><b>Speurhond met kaart</b></td><td>Loopt een rooster van punten af, meet op elk punt de afstand vooruit en slaat dat op in een dict. Daarna print hij een kaartje van de arena.</td><td>Een punt dat hij niet kan bereiken omdat er een blok staat: dat punt komt als onbekend op de kaart.</td></tr>
-  </table>
+  <p>Bello heeft geen kompas. Waar je zijn kijkrichting nodig hebt, bereken je die uit twee keer
+     <code>bello.positie()</code>: een stukje lopen, dan <code>atan2</code> op het verschil.</p>
+
+  <details><summary><b>1 · Patrouillehond</b> — <code>bello_navigatie.py</code> (wereld: obstakelveld)</summary>
+    <p>Bello loopt een patrouilleroute langs punten in de arena en weet zelf hoe hij er komt.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>richting(van, naar)</code> → graden; <code>hoekverschil(a, b)</code> → tussen −180 en 180;
+          <code>afstand_tot(positie, doel)</code>; <code>draai_naar(doelrichting, huidige_richting)</code>;
+          <code>pad_vrij(grens)</code> → True/False; <code>loop_naar(x, y, tolerantie)</code> → True als hij er is;
+          <code>lees_route(pad)</code> → list van (x, y) uit een CSV-bestand.</li>
+      <li><b>Demo:</b> de route staat in <code>route.csv</code>. Bello loopt alle punten af, gaat om de blokken
+          heen en houdt een logboek bij van elk bereikt punt met de tijd.</li>
+      <li><b>Uitbreiding:</b> <code>sorteer_route(start, punten)</code> kiest steeds het dichtstbijzijnde
+          punt eerst; laat zien hoeveel korter de route daardoor wordt.</li>
+      <li><b>Randgeval:</b> een punt buiten de arena of midden in een blok: overslaan met een melding en door naar het volgende.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>2 · Doolhofzoeker</b> — <code>bello_doolhof.py</code> (wereld: doolhof)</summary>
+    <p>Bello vindt zelf de uitgang (de groene tegel) van een doolhof van drie gangen.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>kijk(hoek)</code> → afstand na draaien, daarna terugdraaien;
+          <code>scan()</code> → dict met afstanden links, vooruit en rechts; <code>kies_richting(scan, voorkeur)</code>;
+          <code>is_doodlopend(scan, grens)</code>; <code>stap(richting)</code>; <code>onthoud(pad, keuze)</code>;
+          <code>bij_uitgang(positie)</code>.</li>
+      <li><b>Demo:</b> Bello loopt van de start naar de uitgang met de linkerhandregel, en zegt bij elke keuze wat hij ziet.</li>
+      <li><b>Uitbreiding:</b> <code>vereenvoudig_pad(pad)</code> haalt omwegen uit het pad (heen en meteen terug);
+          de tweede keer loopt Bello het korte pad zonder te scannen.</li>
+      <li><b>Randgeval:</b> aan het eind van een gang is één kant dicht, of hij staat in een doodlopend stuk: omkeren en de andere kant kiezen.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>3 · Choreograaf</b> — <code>bello_choreografie.py</code></summary>
+    <p>Dansjes staan niet in de code maar in een bestand, zodat iedereen nieuwe dansen kan maken.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>lees_dansen(pad)</code> → dict uit een JSON-bestand; <code>valideer(dans)</code> → list met fouten;
+          <code>duur(dans, tempo)</code> → seconden; <code>spiegel(dans)</code> (links en rechts omwisselen);
+          <code>combineer(dans1, dans2)</code>; <code>speel_af(dans, tempo)</code>; <code>sla_op(dansen, pad)</code>.</li>
+      <li><b>Demo:</b> een menu met minstens zes dansen. Je kiest een dans en een tempo, en je kunt een nieuwe dans
+          samenstellen en opslaan.</li>
+      <li><b>Uitbreiding:</b> dansen op een vast ritme: je geeft beats per minuut op, en
+          <code>op_de_maat(dans, bpm)</code> rekent uit hoe lang elke beweging moet duren.</li>
+      <li><b>Randgeval:</b> een kapot JSON-bestand en een dans met een beweging die Bello niet kent.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>4 · Commandotolk</b> — <code>bello_tolk.py</code></summary>
+    <p>Een eigen mini-programmeertaal voor Bello: commando's in een tekstbestand.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>lees_script(pad)</code> → list van regels; <code>ontleed(regel)</code> → (commando, argumenten);
+          <code>valideer(commando, argumenten)</code>; <code>voer_uit(commando, argumenten)</code> via een dict van naam naar functie;
+          <code>draai_script(regels)</code> → aantal uitgevoerde regels; <code>foutrapport(fouten)</code> met regelnummers.</li>
+      <li><b>Demo:</b> drie scripts: een parcours, een show en een script met fouten. Commentaarregels (<code>#</code>) en lege regels worden overgeslagen.</li>
+      <li><b>Uitbreiding:</b> herhalingen: <code>herhaal 4</code> … <code>einde</code> voert het blok ertussen vier keer uit.</li>
+      <li><b>Randgeval:</b> een onbekend commando, een getal dat geen getal is, en een bestand dat niet bestaat. Bij een fout meldt hij het regelnummer.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>5 · Terugspoeler</b> — <code>bello_geheugen.py</code></summary>
+    <p>Bello onthoudt alles wat hij doet en kan precies terug naar waar hij begon.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>neem_op(geschiedenis, beweging)</code>; <code>omgekeerd(beweging)</code>;
+          <code>spoel_terug(geschiedenis)</code>; <code>vereenvoudig(geschiedenis)</code> (twee keer <code>loop</code> wordt één,
+          <code>draai 90</code> en <code>draai -90</code> vallen weg); <code>sla_op(geschiedenis, pad)</code>; <code>laad(pad)</code>.</li>
+      <li><b>Demo:</b> je stuurt Bello met commando's door de arena; op <code>terug</code> loopt hij de route
+          terug. Met <code>positie()</code> laat je zien hoe ver hij van zijn startpunt uitkomt.</li>
+      <li><b>Uitbreiding:</b> <code>terug_kortste(geschiedenis)</code>: niet de hele route terug, maar in een rechte lijn naar het startpunt.</li>
+      <li><b>Randgeval:</b> terugspoelen met een lege geschiedenis, en een opgeslagen bestand dat kapot is.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>6 · Tamagotchi-Bello</b> — <code>bello_toestand.py</code></summary>
+    <p>Bello heeft een eigen wil: honger, energie en humeur bepalen wat hij doet.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> een class <code>Hond</code> met <code>tik(seconden)</code> (de toestand verandert met de tijd),
+          <code>voer()</code>, <code>aai()</code>, <code>speel()</code>, <code>kies_gedrag()</code> (regels uit een tabel),
+          <code>begrens(waarde)</code>, <code>sla_op(pad)</code> en <code>laad(pad)</code>.</li>
+      <li><b>Demo:</b> Bello leeft een paar minuten; je ziet zijn toestand en hij laat zijn humeur zien (kwispelen,
+          bedelen, grommen, slapen). Na een herstart weet hij nog hoe hij zich voelde.</li>
+      <li><b>Uitbreiding:</b> een dag- en nachtritme: 's nachts daalt zijn energie langzamer en wil hij niet spelen.</li>
+      <li><b>Randgeval:</b> een waarde onder 0 of boven 100 wordt begrensd, en bij 0 energie gaat hij liggen en reageert hij alleen nog op voer.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>7 · Muurvolger</b> — <code>bello_muur.py</code></summary>
+    <p>Bello loopt langs de muren de hele arena rond, op een vaste afstand van de muur.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>meet_opzij(kant)</code> → afstand na een kwartslag draaien en terug;
+          <code>correctie(gemeten, gewenst, k)</code> → draaihoek (een eenvoudige regelaar); <code>houd_afstand(gewenst)</code>;
+          <code>hoek_voor(grens)</code> → True bij een muur vooruit; <code>tel_hoek(teller)</code>; <code>afgelegd(posities)</code> → meters.</li>
+      <li><b>Demo:</b> één rondje langs alle muren. Bello telt de hoeken en zegt hoeveel meter hij heeft gelopen.</li>
+      <li><b>Uitbreiding:</b> uit de gelogde posities de lengte en breedte van de arena berekenen, en vergelijken met de echte 4 × 4 m.</li>
+      <li><b>Randgeval:</b> hij start vlak voor een muur met zijn neus ertegen, of loopt onderweg tegen het blok.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>8 · Hondenschool</b> — <code>bello_leren.py</code></summary>
+    <p>Bello leert trucjes door beloning, zoals een echte hond. Hetzelfde idee zit achter het zelf leren lopen in de RL-video.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>nieuwe_leerling(trucjes)</code> → dict met kansen; <code>gehoorzaam(kansen, commando)</code> → True/False (met toeval);
+          <code>beloon(kansen, commando, leertempo)</code> en <code>corrigeer(kansen, commando, leertempo)</code> (de kans gaat omhoog of omlaag);
+          <code>sla_op(kansen, pad)</code>; <code>laad(pad)</code>; <code>leercurve(geschiedenis)</code> → plot.</li>
+      <li><b>Demo:</b> een les van twintig commando's. Bello doet het steeds vaker goed; daarna laat je de leercurve zien.</li>
+      <li><b>Uitbreiding:</b> vergeten: een trucje dat lang niet geoefend is, wordt langzaam minder zeker.</li>
+      <li><b>Randgeval:</b> een commando dat hij niet kent, en een kans die boven 1 of onder 0 zou komen.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>9 · Speurhond met kaart</b> — <code>bello_kaart.py</code> (wereld: obstakelveld)</summary>
+    <p>Bello verkent de arena en tekent een kaart van waar de blokken staan.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>maak_rooster(breedte, celgrootte)</code> → 2D-list; <code>naar_cel(x, y)</code> en <code>naar_wereld(rij, kolom)</code>;
+          <code>scan_rondom(stappen)</code> → list van (hoek, afstand); <code>markeer(rooster, positie, hoek, afstand)</code>;
+          <code>kaart_als_tekst(rooster)</code>; <code>sla_op_csv(rooster, pad)</code>.</li>
+      <li><b>Demo:</b> Bello scant vanaf drie plekken in de arena en print daarna de kaart, met <code>#</code> voor
+          een blok, <code>.</code> voor vrij en <code>?</code> voor onbekend.</li>
+      <li><b>Uitbreiding:</b> de kaart als plot met matplotlib, met Bello's route erin getekend.</li>
+      <li><b>Randgeval:</b> de sensor ziet niets binnen bereik (dat is vrij, geen blok), en een meting die buiten het rooster valt.</li>
+    </ul>
+  </details>
 
   <h4>Pico-opdrachten <span class="tag pico">PICO</span></h4>
   <p>In de Pico-emulator, of op een echte Pico met de verdiepingskist. De Pico stuurt de virtuele Bello
-     aan met commando's, zoals in week 6. De afstandssensor (HC-SR04, opdracht 11) en de potmeter
-     (opdracht 17) zitten niet in het Bello-startproject: voeg ze in de emulator zelf toe via de
-     onderdelenlijst en sluit ze aan. Bij de HC-SR04 stel je de afstand in met een schuifje.</p>
-  <table>
-    <tr><th>Nr</th><th>Opdracht</th><th>Wat je bouwt</th><th>Randgeval in je demo</th></tr>
-    <tr><td>11</td><td><b>Afstandsbewaker</b></td><td>Een afstandssensor op de Pico; de ogen kleuren groen, oranje of rood, en bij rood stuurt de Pico Bello een stopcommando.</td><td>De sensor geeft geen antwoord (time-out): ogen knipperen en Bello stopt voor de zekerheid.</td></tr>
-    <tr><td>12</td><td><b>Kwispelstaart</b></td><td>Een staart-servo die kwispelt. De snelheid en uitslag per stemming staan in een dict; met een knop wissel je van stemming.</td><td>Een stemming met een te grote uitslag: de hoek wordt begrensd zodat de servo niet tegen zijn aanslag loopt.</td></tr>
-    <tr><td>13</td><td><b>Afstandsbediening</b></td><td>Knoppen voor vooruit, links, rechts en zit, die commando's naar Bello sturen. De noodstopknop wint altijd.</td><td>Twee knoppen tegelijk indrukken, en een knop die dendert (één druk telt maar één keer).</td></tr>
-    <tr><td>14</td><td><b>Morse-blaffer</b></td><td>Zet een tekst om in morse met een dict; een LED knippert de code en Bello blaft de letters mee.</td><td>Een teken dat niet in de morsetabel staat, zoals <code>é</code> of <code>?</code>.</td></tr>
-    <tr><td>15</td><td><b>Oefenpoot</b></td><td>Een class <code>Poot</code> die een loopcyclus uit een list met hoeken afspeelt op twee servo's, met noodstop.</td><td>De noodstop indrukken midden in een cyclus: de poot stopt direct in een veilige stand.</td></tr>
-    <tr><td>16</td><td><b>Kantelalarm</b></td><td>De MPU6050 meet hoe scheef het bordje staat. Boven een grens gaan de ogen rood en gaat Bello zitten.</td><td>De IMU is niet aangesloten: een nette melding in plaats van een crash.</td></tr>
-    <tr><td>17</td><td><b>Snelheidsknop</b></td><td>Een potmeter (ADC) bepaalt hoeveel stappen Bello loopt; de LED laat met zijn knippertempo zien welke stand je hebt gekozen.</td><td>De potmeter helemaal op 0 en helemaal open: geen stappen, en nooit meer dan het maximum.</td></tr>
-    <tr><td>18</td><td><b>Reactiespel</b></td><td>De ogen gaan op een willekeurig moment aan en de speler drukt zo snel mogelijk op de knop. De top 3 staat in een list; bij een nieuw record kwispelt Bello.</td><td>Te vroeg drukken, voordat de ogen aan zijn: dat telt als vals start.</td></tr>
-  </table>
+     aan met commando's, zoals in week 6. De afstandssensor (HC-SR04, opdracht 10) en de potmeter
+     (opdracht 16) zitten niet in het Bello-startproject: voeg ze in de emulator zelf toe via de
+     onderdelenlijst en sluit ze aan. Bij de HC-SR04 stel je de afstand in met een schuifje. De tests
+     van een Pico-module draai je op de pc: zet de functies die geen pinnen gebruiken in een apart deel.</p>
+
+  <details><summary><b>10 · Waakhond</b> — <code>bello_waakhond.py</code></summary>
+    <p>De Pico bewaakt met een afstandssensor de deur. Bello reageert op een indringer.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>meet_afstand(trig, echo)</code> → cm of None bij een time-out; <code>mediaan(metingen)</code>
+          (tegen uitschieters); <code>niveau(afstand, grenzen)</code> met een dict van grenzen; <code>met_hysterese(oud, nieuw, marge)</code>
+          (geen geflikker rond een grens); <code>reageer(niveau)</code> → commando voor Bello; <code>zet_ogen(niveau)</code>.</li>
+      <li><b>Demo:</b> schuif de afstand langzaam kleiner: de ogen gaan van rustig naar knipperen, Bello kwispelt,
+          gromt en blaft. Schuif terug en hij kalmeert weer.</li>
+      <li><b>Uitbreiding:</b> snelheid van de indringer: komt iets snel dichterbij, dan slaat hij direct alarm.</li>
+      <li><b>Randgeval:</b> de sensor geeft geen antwoord: ogen knipperen snel en Bello stopt voor de zekerheid.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>11 · Kwispelstaart</b> — <code>bello_staart.py</code></summary>
+    <p>Een staart-servo die laat zien hoe Bello zich voelt.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> een class <code>Staart</code> met <code>hoek_naar_duty(hoek)</code>, <code>begrens(hoek)</code>,
+          <code>zet(hoek)</code>, <code>beweeg_vloeiend(van, naar, duur)</code>, <code>kwispel(uitslag, tempo, keer)</code> en
+          <code>stemming(naam)</code>; de stemmingen staan in een dict.</li>
+      <li><b>Demo:</b> met de knop wissel je tussen minstens vijf stemmingen (blij, opgewonden, bang, moe, nieuwsgierig).
+          De overgang is vloeiend, en Bello doet in Webots iets passends.</li>
+      <li><b>Uitbreiding:</b> een stemming die verandert met de tijd: na een tijdje blij wordt hij vanzelf moe.</li>
+      <li><b>Randgeval:</b> een stemming met een te grote uitslag: de hoek wordt begrensd zodat de servo niet tegen zijn aanslag loopt.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>12 · Afstandsbediening</b> — <code>bello_knoppen.py</code></summary>
+    <p>Een afstandsbediening voor Bello met vier knoppen en een noodstop.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> een class <code>Knop</code> met <code>ingedrukt()</code> (ontdenderd), <code>kort_of_lang()</code> en
+          <code>dubbelklik()</code>; <code>lees_alle(knoppen)</code> → dict; <code>naar_commando(toestand, tabel)</code>;
+          <code>prioriteit(commando's)</code> (de noodstop wint altijd).</li>
+      <li><b>Demo:</b> kort drukken is één stap, lang drukken is blijven lopen, dubbelklik is een trucje. De noodstop
+          stopt alles en de ogen gaan rood.</li>
+      <li><b>Uitbreiding:</b> een macro opnemen: houd twee knoppen samen ingedrukt, druk een reeks in, en speel die later met één knop af.</li>
+      <li><b>Randgeval:</b> twee knoppen tegelijk, en een knop die dendert: één druk telt maar één keer.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>13 · Morse-blaffer</b> — <code>bello_signalen.py</code></summary>
+    <p>Bello praat in morse, en hij verstaat het ook.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>naar_morse(tekst)</code> en <code>van_morse(code)</code> met een dict;
+          <code>tijden(code, tempo)</code> → list van (aan, uit) in ms; <code>knipper(led, tijden)</code>;
+          <code>lees_knop_morse(knop, tempo)</code> → punten en strepen uit hoe lang je drukt; <code>woorden_per_minuut(tempo)</code>.</li>
+      <li><b>Demo:</b> een tekst gaat als morse naar de LED en Bello blaft hem mee. Daarna seint iemand met de knop
+          een woord, en de Pico vertaalt het en stuurt het naar Bello (<code>zeg</code>).</li>
+      <li><b>Uitbreiding:</b> het tempo stelt zich vanzelf in op hoe snel iemand seint.</li>
+      <li><b>Randgeval:</b> een teken dat niet in de tabel staat (zoals <code>é</code>), en een knopreeks die geen letter is.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>14 · Oefenpoot</b> — <code>bello_poot.py</code></summary>
+    <p>Een poot met heup en knie die een stap zet, zoals de poten van de echte Bello.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> een class <code>Poot</code> met <code>hoek_naar_duty(hoek)</code>, <code>begrens(hoek, min, max)</code>,
+          <code>zet_houding(heup, knie)</code>, <code>beweeg_vloeiend(naar, duur)</code>, <code>speel_cyclus(cyclus, keer)</code> en
+          <code>noodstop()</code>; de looppatronen staan in een dict.</li>
+      <li><b>Demo:</b> de poot zet een rustige stap en een snelle stap; met de knop wissel je van patroon, met de noodstop staat hij direct stil.</li>
+      <li><b>Uitbreiding:</b> <code>voet_naar(x, y)</code>: de heup- en kniehoek uitrekenen uit waar de voet moet staan (cosinusregel, twee stangen).</li>
+      <li><b>Randgeval:</b> de noodstop midden in een cyclus: de poot stopt direct in een veilige stand. Een hoek buiten bereik wordt begrensd.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>15 · Kantelalarm</b> — <code>bello_imu.py</code></summary>
+    <p>De MPU6050 merkt het als Bello scheef staat of dreigt om te vallen.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>lees_ruw(imu)</code>; <code>kalibreer(imu, n)</code> → nulpunt uit n metingen;
+          <code>kantelhoeken(ax, ay, az)</code> → (rol, stamp) met <code>atan2</code>; <code>filter(oud, nieuw, alfa)</code>
+          (voortschrijdend gemiddelde); <code>alarmniveau(hoek, grenzen)</code>; <code>met_hysterese(oud, nieuw, marge)</code>.</li>
+      <li><b>Demo:</b> kantel het bordje (in de emulator met de schuifjes): de ogen gaan van groen naar oranje naar rood, en bij rood gaat Bello zitten.</li>
+      <li><b>Uitbreiding:</b> een val herkennen: een korte piek in de versnelling, en daarna de tijd tot hij weer rechtop staat.</li>
+      <li><b>Randgeval:</b> de IMU is niet aangesloten (<code>OSError</code>): een nette melding en knipperende ogen in plaats van een crash.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>16 · Draaiknop-besturing</b> — <code>bello_analoog.py</code></summary>
+    <p>Met een potmeter stuur je Bello traploos: hoe ver hij loopt en hoe ver hij draait.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>lees_procent(adc)</code>; <code>schaal(waarde, in_min, in_max, uit_min, uit_max)</code>;
+          <code>dode_zone(waarde, midden, breedte)</code>; <code>filter(oud, nieuw, alfa)</code> (tegen ruis);
+          <code>naar_stappen(procent, maximum)</code>; <code>naar_draaihoek(procent)</code> (links van het midden is linksom).</li>
+      <li><b>Demo:</b> met de knop kies je de modus (lopen of draaien), met de potmeter de grootte, met een tweede druk voer je het uit. De LED knippert sneller naarmate de stand groter is.</li>
+      <li><b>Uitbreiding:</b> een kalibratiestand: draai de potmeter helemaal dicht en open, en de Pico onthoudt de echte uitersten.</li>
+      <li><b>Randgeval:</b> de potmeter helemaal op 0 en helemaal open: geen stappen, en nooit meer dan het maximum. Een ruizende waarde rond het midden geeft geen draaibeweging.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>17 · Reactiespel</b> — <code>bello_spel.py</code></summary>
+    <p>Een reactiespel met de ogen van Bello, met scores die bewaard blijven.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>wacht_willekeurig(min_s, max_s)</code>; <code>meet_reactie(knop, timeout)</code> → ms of None;
+          <code>is_valse_start(...)</code>; <code>voeg_score_toe(scores, naam, tijd)</code> (top 5, gesorteerd);
+          <code>statistiek(tijden)</code> → gemiddelde, beste, spreiding; <code>sla_op(scores, pad)</code> en <code>laad(pad)</code> op de Pico.</li>
+      <li><b>Demo:</b> twee spelers, vijf rondes elk. Bello kondigt de winnaar aan en kwispelt bij een nieuw record.</li>
+      <li><b>Uitbreiding:</b> moeilijkheidsniveaus: op niveau 2 gaan soms de verkeerde ogen aan, en dan mag je niet drukken.</li>
+      <li><b>Randgeval:</b> te vroeg drukken (valse start), helemaal niet drukken (time-out), en een scorebestand dat nog niet bestaat.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>18 · Veiligheidsbewaker</b> — <code>bello_veiligheid.py</code></summary>
+    <p>Het veiligheidssysteem van Bello: hij mag alleen bewegen als alles in orde is.</p>
+    <ul>
+      <li><b>Kernfuncties:</b> een toestandsmachine met de toestanden <code>UIT</code>, <code>KLAAR</code>, <code>ACTIEF</code> en
+          <code>NOODSTOP</code>: <code>volgende_toestand(toestand, gebeurtenis)</code> uit een overgangstabel (dict);
+          <code>mag_bewegen(toestand)</code>; <code>ledcode(toestand)</code> → knipperpatroon; <code>hartslag(laatste, nu, timeout)</code>
+          → True als de verbinding nog leeft; <code>verwerk(gebeurtenis)</code>.</li>
+      <li><b>Demo:</b> starten met een knop, Bello loopt. Noodstop: alles stil, rode ogen. Opnieuw starten kan pas na
+          lang indrukken van de resetknop.</li>
+      <li><b>Uitbreiding:</b> een logboek van alle overgangen met tijd, dat je na afloop op de pc kunt bekijken.</li>
+      <li><b>Randgeval:</b> een gebeurtenis die in de huidige toestand niet mag (starten tijdens een noodstop), en een
+          wegvallende hartslag: dan gaat hij zelf naar <code>NOODSTOP</code>.</li>
+    </ul>
+  </details>
 
   <h4>Meetopdrachten <span class="tag webots">WEBOTS</span>+<span class="tag pc">PC</span></h4>
-  <p>Voor wie de datalogger-verdieping leuk vond. Je meet in Webots, schrijft naar CSV en analyseert op de pc.</p>
-  <table>
-    <tr><th>Nr</th><th>Opdracht</th><th>Meetvraag</th><th>Randgeval in je demo</th></tr>
-    <tr><td>19</td><td><b>Staplengte</b></td><td>Hoe ver komt Bello met <code>loop(n)</code> voor n = 1 tot 8? Drie herhalingen per n, gemeten met <code>positie()</code>.</td><td>Het CSV-bestand ontbreekt of heeft een kapotte regel.</td></tr>
-    <tr><td>20</td><td><b>Draaien zonder schuiven</b></td><td>Hoeveel schuift Bello op als hij ter plaatse draait, bij 45, 90 en 180 graden?</td><td>Een meting waarbij hij omvalt of tegen iets aan loopt: herkennen en apart houden.</td></tr>
-    <tr><td>21</td><td><b>Stabiliteit</b></td><td>Hoeveel slingert de romp (<code>kantelhoek()</code>) bij rechtuit lopen en bij lopen met bochten?</td><td>De logger stopt halverwege: de data tot dat moment blijft bruikbaar.</td></tr>
-    <tr><td>22</td><td><b>Sensor onder de loep</b></td><td>Hoe nauwkeurig is <code>afstand()</code>? Vergelijk met de echte afstand tot het blok, berekend uit <code>positie()</code>.</td><td>De sensor ziet niets (geen obstakel binnen bereik).</td></tr>
-    <tr><td>23</td><td><b>Ritme van een stap</b></td><td>Hoe lang duurt één stap? Log <code>hoeken()</code> tijdens het lopen, plot de hoek van een paar gewrichten tegen de tijd en bepaal de staptijd.</td><td>Een gewrichtsnaam die niet in de dict staat.</td></tr>
-    <tr><td>24</td><td><b>Herhaalbaarheid</b></td><td>Komt Bello steeds op dezelfde plek uit? Loop vijf keer dezelfde route en vergelijk de eindposities in een spreidingsplot.</td><td>Een run die je halverwege afbreekt: die telt niet mee in de statistiek.</td></tr>
-  </table>
+  <p>Je meet in Webots, schrijft naar CSV en analyseert op de pc. Bij elke meetopdracht laat je in de demo
+     ook zien dat Bello iets <b>beter</b> doet met wat je hebt gemeten.</p>
+
+  <details><summary><b>19 · Staplengte kalibreren</b> — <code>bello_kalibratie.py</code></summary>
+    <p>Hoe ver komt Bello per stap, en kun je hem daarmee precies op een afstand laten stoppen?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>meet_verplaatsing(n)</code> → meters met <code>positie()</code>; <code>meetreeks(n_lijst, herhalingen)</code>;
+          <code>schrijf_csv(rijen, pad)</code> en <code>lees_csv(pad)</code>; <code>rechte_lijn(xs, ys)</code> → (helling, snijpunt)
+          met de kleinste-kwadratenmethode, zelf geschreven; <code>stappen_voor(afstand, helling, snijpunt)</code>.</li>
+      <li><b>Demo:</b> de meetreeks (n = 1 tot 8, drie keer), de plot met de lijn erdoor, en dan loopt Bello op commando precies 1,5 m.</li>
+      <li><b>Uitbreiding:</b> hoe nauwkeurig is de voorspelling? Bereken de fout bij vijf nieuwe afstanden.</li>
+      <li><b>Randgeval:</b> het CSV-bestand ontbreekt of heeft een kapotte regel.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>20 · Draaien zonder schuiven</b> — <code>bello_draaicorrectie.py</code></summary>
+    <p>Draait Bello echt 90 graden als je dat vraagt, en hoeveel schuift hij daarbij op?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>kijkrichting()</code> → graden uit twee posities; <code>meet_draai(graden)</code> → (echte hoek, verschuiving);
+          <code>meetreeks(hoeken, herhalingen)</code>; <code>schrijf_csv</code> en <code>lees_csv</code>;
+          <code>correctiefactor(metingen)</code>; <code>draai_gecorrigeerd(graden, factor)</code>.</li>
+      <li><b>Demo:</b> de meetresultaten voor 45, 90 en 180 graden met een plot. Daarna loopt Bello een vierkant
+          zonder en met correctie: hoe ver komt hij van zijn startpunt uit?</li>
+      <li><b>Uitbreiding:</b> een correctie per hoek in plaats van één factor (een tabel waartussen je interpoleert).</li>
+      <li><b>Randgeval:</b> een meting waarbij hij tegen iets aan loopt of omvalt: herkennen en apart houden.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>21 · Stabiliteit</b> — <code>bello_stabiliteit.py</code></summary>
+    <p>Hoeveel slingert de romp van Bello, en wanneer wordt het gevaarlijk?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>log_kanteling(duur, interval, gedrag)</code> → list van (tijd, hoek); <code>schrijf_csv</code> en <code>lees_csv</code>;
+          <code>statistiek(hoeken)</code> → gemiddelde, spreiding, maximum, piek-piek; <code>vergelijk(reeksen)</code> → tabel;
+          <code>plot_reeksen(reeksen)</code>; <code>dreigt_te_vallen(hoek, grens)</code>.</li>
+      <li><b>Demo:</b> metingen bij rechtuit lopen, bochten en achteruit lopen, met een plot en een tabel. Daarna een
+          wandeling waarbij Bello zelf afremt (stopt en weer start) als hij te veel slingert.</li>
+      <li><b>Uitbreiding:</b> de slingerfrequentie bepalen uit de nuldoorgangen.</li>
+      <li><b>Randgeval:</b> de logger stopt halverwege: de data tot dat moment blijft bruikbaar.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>22 · Sensor onder de loep</b> — <code>bello_sensorcheck.py</code></summary>
+    <p>Hoe nauwkeurig is de afstandssensor van Bello?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>echte_afstand(positie, blok)</code> → afstand tot de voorkant van het blok;
+          <code>meetpunt()</code> → (echt, gemeten); <code>meetreeks(stappen)</code> terwijl Bello naar het blok toe loopt;
+          <code>schrijf_csv</code> en <code>lees_csv</code>; <code>fouten(metingen)</code> → statistiek;
+          <code>gecorrigeerde_afstand(gemeten, correctie)</code>.</li>
+      <li><b>Demo:</b> de plot van gemeten tegen echte afstand, met de fout. Daarna stopt Bello met de gecorrigeerde
+          sensor op precies 30 cm van het blok.</li>
+      <li><b>Uitbreiding:</b> meet ook schuin op het blok (Bello een beetje gedraaid): vanaf welke hoek klopt de meting niet meer?</li>
+      <li><b>Randgeval:</b> de sensor ziet niets (geen obstakel binnen bereik).</li>
+    </ul>
+  </details>
+
+  <details><summary><b>23 · Ritme van een stap</b> — <code>bello_gang.py</code></summary>
+    <p>Hoe beweegt Bello zijn poten precies als hij loopt?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>log_hoeken(duur, interval, gewrichten)</code> met <code>hoeken()</code>; <code>schrijf_csv</code> en <code>lees_csv</code>;
+          <code>nuldoorgangen(reeks)</code>; <code>periode(tijden, reeks)</code> → staptijd; <code>faseverschil(reeks1, reeks2)</code>;
+          <code>plot_gewrichten(data, namen)</code>.</li>
+      <li><b>Demo:</b> de plot van de heuphoeken van alle vier de poten. Laat met het faseverschil zien welke poten
+          samen bewegen, en vergelijk dat met de trot uit de verdieping.</li>
+      <li><b>Uitbreiding:</b> hetzelfde voor draaien ter plaatse: welke poten doen dan wat?</li>
+      <li><b>Randgeval:</b> een gewrichtsnaam die niet in de dict staat, en een reeks die te kort is voor een hele periode.</li>
+    </ul>
+  </details>
+
+  <details><summary><b>24 · Herhaalbaarheid</b> — <code>bello_herhaal.py</code></summary>
+    <p>Komt Bello na een rondje weer op dezelfde plek uit, en hoe groot wordt de fout na veel rondjes?</p>
+    <ul>
+      <li><b>Kernfuncties:</b> <code>loop_ronde(route)</code> → eindpositie; <code>meetreeks(route, rondes)</code>;
+          <code>schrijf_csv</code> en <code>lees_csv</code>; <code>afwijking(positie, start)</code>;
+          <code>spreiding(posities)</code> → gemiddelde positie en standaardafwijking in x en y; <code>trend(fouten)</code> → toename per ronde.</li>
+      <li><b>Demo:</b> tien rondes van een vierkant, een spreidingsplot van de eindposities en een plot van de fout per ronde.</li>
+      <li><b>Uitbreiding:</b> corrigeren: na elke ronde een kleine correctiestap terug naar het startpunt, en laten zien dat de fout niet meer groeit.</li>
+      <li><b>Randgeval:</b> een ronde die je halverwege afbreekt: die telt niet mee in de statistiek.</li>
+    </ul>
+  </details>
 
   
   <div class="letop"><b>Tips:</b> begin klein en werkend: één kernfunctie foutloos is meer waard dan drie halve.
-    Hergebruik je eigen weekcode: functies (week 4), lists en dicts (week 5), de Pico-code en try/except (week 6).
-    Denk aan de randgevallen die de rubric beloont: noodstop, obstakel, ontbrekend logbestand.</div>
+    Schrijf eerst de test, dan de functie. Hergebruik je eigen weekcode: functies (week 4), lists en dicts
+    (week 5), de Pico-code en try/except (week 6). Verdeel de kernfuncties op dag 1, zodat ieder zijn eigen stuk heeft.</div>
 
-  <span class="codetitel">startpunt — projectskelet dat elk team krijgt</span>
-<pre><code>"""Projectskelet - vul de TODO's in en lever in met je namen hieronder.
-Team: ...
+  <span class="codetitel">startpunt — zo ziet een module eruit (voorbeeld uit opdracht 1)</span>
+<pre><code>"""bello_navigatie.py - Bello naar een punt laten lopen.
+
+Opdracht 1 (Patrouillehond), team: ...
+Gebruik:  import bello_navigatie as nav
+          nav.loop_naar(bello, 1.0, 0.5)
 """
+import math
 
-class Poot:
-    def __init__(self, naam, pin_heup, pin_knie):
-        self.naam = naam
-        # TODO: servo's initialiseren (fysiek: PWM / sim: robot.getDevice)
+ARENA = 2.0          # de arena loopt van -2 tot +2 meter in x en y
 
-    def zet_houding(self, hoek_heup, hoek_knie):
-        # TODO: hoeken begrenzen en doorsturen
-        pass
 
-    def loop_cyclus(self, stappen):
-        """stappen = list van (heup, knie)-tuples"""
-        # TODO: afspelen met de juiste timing
-        pass
+def richting(van, naar):
+    """Richting in graden van punt van naar punt naar (0 = +x, linksom positief).
 
-def log_meting(pad, regels):
-    # TODO: wegschrijven als CSV, met try/except
+    Geschreven door: ...
+    """
+    dx = naar[0] - van[0]
+    dy = naar[1] - van[1]
+    return math.degrees(math.atan2(dy, dx))
+
+
+def hoekverschil(a, b):
+    """Kleinste draai van richting a naar richting b, tussen -180 en 180 graden.
+
+    Geschreven door: ...
+    """
+    # TODO
     pass
 
-if __name__ == "__main__":
-    poot = Poot("demo", pin_heup=15, pin_knie=16)
-    cyclus = [(90, 120), (70, 60), (50, 60), (50, 120), (70, 130)]
-    poot.loop_cyclus(cyclus)</code></pre>
+
+def loop_naar(bello, x, y, tolerantie=0.2):
+    """Laat Bello naar (x, y) lopen; geeft True terug als hij er binnen tolerantie is.
+
+    Geschreven door: ...
+    """
+    # TODO: richting bepalen, draaien, pad_vrij() controleren, stappen
+    pass</code></pre>
+  <span class="codetitel">test_navigatie.py — draait zonder simulator</span>
+<pre><code>import bello_navigatie as nav
+
+assert round(nav.richting((0, 0), (1, 0))) == 0
+assert round(nav.richting((0, 0), (0, 1))) == 90
+assert nav.hoekverschil(170, -170) == 20
+assert nav.hoekverschil(10, 350) == -20
+print("alle tests geslaagd")</code></pre>
 
 
   <details><summary>Verdieping bij een Webots-opdracht — de API opzij, jouw eigen looppatroon</summary>
@@ -1753,13 +2120,14 @@ while robot.step(timestep) != -1:
 <section class="week" id="w8">
   <h2><span class="weeklabel">Week 8</span> Project — bouwen (2) en generale repetitie</h2>
   <p>Afbouwen, testen op de randgevallen die de rubric beloont (noodstop, obstakel, verkeerde
-     invoer), en in het laatste uur een <b>generale</b>: elk team doet zijn demo van vier minuten
-     voor een ander team en krijgt feedback. Spreek af wie welk stuk code uitlegt in week 9:
+     invoer), en in het laatste uur een <b>generale</b>: elk team doet zijn demo van vijf minuten
+     voor een ander team en krijgt feedback. In week 9 legt ieder zijn eigen kernfuncties uit:
      ieder van jullie moet een eigen stuk kunnen toelichten én ter plekke een kleine wijziging kunnen
      doorvoeren.</p>
   <div class="opdracht"><b>Inleveren (via de ELO, vóór het begin van de assessment in week 9):</b>
     <ul>
-      <li>Alle code (<code>.py</code>-bestanden), met commentaar en jullie namen erin.</li>
+      <li>De module <code>bello_&lt;onderwerp&gt;.py</code>, de demo (<code>mijn_code.py</code> of <code>main.py</code>),
+          het testbestand en <code>LEESMIJ.md</code>, met in elke docstring wie de functie schreef.</li>
       <li>Vijf regels reflectie per persoon: wat werkte meteen, wat niet, en hoe heb je dat gedebugd?</li>
       <li>Alleen bij een meetopdracht: CSV-bestand + plot.</li>
     </ul>
@@ -1847,7 +2215,7 @@ while robot.step(timestep) != -1:
         <td>alle minimale eisen aantoonbaar af; uitbreiding daarbovenop</td></tr>
     <tr><td>Codekwaliteit (7)</td><td>geen structuur, gekopieerde code</td>
         <td>functies/classes met logische namen; constanten bij elkaar</td>
-        <td>+ nette foutafhandeling, docstrings, geen dode of dubbele code</td></tr>
+        <td>+ nette foutafhandeling, docstrings, geen dode of dubbele code; de module is herbruikbaar (geen print/input, tests slagen)</td></tr>
     <tr><td>Inlevering &amp; reflectie (4)</td><td>niet of te laat ingeleverd</td>
         <td>code compleet en op tijd, vijf regels reflectie aanwezig</td>
         <td>+ de reflectie beschrijft concreet wat misging en hoe dat is gedebugd</td></tr>

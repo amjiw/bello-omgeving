@@ -1,0 +1,891 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  info [
+    "Bello-wereld voor Inleiding Programmeren & Mechatronica (HBO Werktuigbouwkunde)"
+    "Robothond Bello wordt bestuurd via max_api.py in de controller max_student"
+    "Gegenereerd door cad/genereer_wereld.py; meshes uit Max Assembly v1.step"
+  ]
+  title "Doolhof - Bello de robothond"
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      coulombFriction [
+        1.5
+      ]
+      bounce 0
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.189 0.122 0.974 2.017
+  position 0.16 -3.03 1.05
+}
+Background {
+  skyColor [
+    0.53 0.74 0.92
+  ]
+}
+DirectionalLight {
+  direction -0.4 -0.6 -1
+  intensity 2.2
+  castShadows TRUE
+}
+DirectionalLight {
+  direction 0.6 0.4 -1
+  intensity 1
+}
+DEF VLOER Solid {
+  name "vloer"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/vloer_dambord.png"
+          ]
+          filtering 5
+        }
+        roughness 1
+        metalness 0
+        textureTransform TextureTransform {
+          scale 30 30
+        }
+      }
+      geometry Plane {
+        size 6 6
+      }
+    }
+  ]
+  boundingObject Plane {
+    size 6 6
+  }
+  locked TRUE
+}
+DEF MUUR_NOORD Solid {
+  translation 0 2 0.15
+  name "muur_noord"
+  children [
+    Shape {
+      appearance DEF MUUR_KLEUR PBRAppearance {
+        baseColor 0.75 0.75 0.78
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 4.2 0.1 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 4.2 0.1 0.3
+  }
+  locked TRUE
+}
+DEF MUUR_ZUID Solid {
+  translation 0 -2 0.15
+  name "muur_zuid"
+  children [
+    Shape {
+      appearance USE MUUR_KLEUR
+      geometry Box {
+        size 4.2 0.1 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 4.2 0.1 0.3
+  }
+  locked TRUE
+}
+DEF MUUR_OOST Solid {
+  translation 2 0 0.15
+  name "muur_oost"
+  children [
+    Shape {
+      appearance USE MUUR_KLEUR
+      geometry Box {
+        size 0.1 4.2 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 4.2 0.3
+  }
+  locked TRUE
+}
+DEF MUUR_WEST Solid {
+  translation -2 0 0.15
+  name "muur_west"
+  children [
+    Shape {
+      appearance USE MUUR_KLEUR
+      geometry Box {
+        size 0.1 4.2 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 4.2 0.3
+  }
+  locked TRUE
+}
+Solid {
+  translation -0.4 -0.5 0.15
+  name "doolhof_muur_a"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.78
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 3.0 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 3.0 0.3
+  }
+  locked TRUE
+}
+Solid {
+  translation 0.8 0.5 0.15
+  name "doolhof_muur_b"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.78
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 3.0 0.3
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 3.0 0.3
+  }
+  locked TRUE
+}
+Solid {
+  translation 1.4 1.4 0.0025
+  name "uitgang"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.7 0.3
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.005
+      }
+    }
+  ]
+  locked TRUE
+}
+DEF MAX Robot {
+  translation -1.2 -1 0.26
+  name "Bello"
+  controller "max_student"
+  supervisor TRUE
+  children [
+    DEF ROMP_VORM Group {
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.16 0.25 0.72
+            roughness 0.75
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/max_romp_blauw.stl"
+            ]
+          }
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.12 0.12 0.14
+            roughness 0.85
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/max_romp_zwart.stl"
+            ]
+          }
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.75 0.75 0.78
+            roughness 0.35
+            metalness 0.6
+          }
+          geometry Mesh {
+            url [
+              "meshes/max_romp_zilver.stl"
+            ]
+          }
+        }
+        Pose {
+          translation 0.15 0.02 0.012
+          children [
+            Shape {
+              appearance DEF OOG PBRAppearance {
+                baseColor 0.05 0.05 0.06
+                roughness 0.4
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.007
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.15 -0.02 0.012
+          children [
+            Shape {
+              appearance USE OOG
+              geometry Sphere {
+                radius 0.007
+              }
+            }
+          ]
+        }
+      ]
+    }
+    InertialUnit {
+      name "imu"
+    }
+    GPS {
+      name "gps"
+    }
+    DistanceSensor {
+      translation 0.16 0 0.005
+      name "neus"
+      lookupTable [
+        0 0 0
+        2 2 0
+      ]
+      type "generic"
+      numberOfRays 3
+      aperture 0.08
+    }
+    DEF BEEN_LV HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.1335 0.087 0
+      }
+      device [
+        RotationalMotor {
+          name "heup_LV"
+          maxTorque 3.5
+          minPosition -1.8
+          maxPosition 1.8
+        }
+        PositionSensor {
+          name "heup_LV_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.1335 0.087 0
+        name "dij_LV"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.25 0.72
+              roughness 0.75
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_blauw.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.14
+              roughness 0.85
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_zwart.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.75 0.75 0.78
+              roughness 0.35
+              metalness 0.6
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_zilver.stl"
+              ]
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 0.008 -0.1022
+            }
+            device [
+              RotationalMotor {
+                name "knie_LV"
+                maxTorque 3.5
+                minPosition -0.2
+                maxPosition 2.6
+              }
+              PositionSensor {
+                name "knie_LV_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0 0.008 -0.1022
+              name "scheen_LV"
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.12 0.12 0.14
+                    roughness 0.85
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_L_zwart.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.75 0.75 0.78
+                    roughness 0.35
+                    metalness 0.6
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_L_zilver.stl"
+                    ]
+                  }
+                }
+              ]
+              boundingObject Group {
+                children [
+                  Pose {
+                    translation 0 0.0215 -0.055
+                    children [
+                      Capsule {
+                        height 0.1
+                        radius 0.013
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0.0215 -0.107
+                    children [
+                      Sphere {
+                        radius 0.012
+                      }
+                    ]
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.055
+                centerOfMass [
+                  0 0.0215 -0.05
+                ]
+                inertiaMatrix [
+                  6.6e-05 6.6e-05 2e-05
+                  0 0 0
+                ]
+              }
+            }
+          }
+        ]
+        boundingObject Pose {
+          translation 0 0 -0.05125
+          children [
+            Capsule {
+              height 0.1025
+              radius 0.012
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 0.15
+        }
+      }
+    }
+    DEF BEEN_RV HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.1335 -0.087 0
+      }
+      device [
+        RotationalMotor {
+          name "heup_RV"
+          maxTorque 3.5
+          minPosition -1.8
+          maxPosition 1.8
+        }
+        PositionSensor {
+          name "heup_RV_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.1335 -0.087 0
+        name "dij_RV"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.25 0.72
+              roughness 0.75
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_blauw.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.14
+              roughness 0.85
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_zwart.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.75 0.75 0.78
+              roughness 0.35
+              metalness 0.6
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_zilver.stl"
+              ]
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 -0.008 -0.1022
+            }
+            device [
+              RotationalMotor {
+                name "knie_RV"
+                maxTorque 3.5
+                minPosition -0.2
+                maxPosition 2.6
+              }
+              PositionSensor {
+                name "knie_RV_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0 -0.008 -0.1022
+              name "scheen_RV"
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.12 0.12 0.14
+                    roughness 0.85
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_R_zwart.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.75 0.75 0.78
+                    roughness 0.35
+                    metalness 0.6
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_R_zilver.stl"
+                    ]
+                  }
+                }
+              ]
+              boundingObject Group {
+                children [
+                  Pose {
+                    translation 0 -0.0215 -0.055
+                    children [
+                      Capsule {
+                        height 0.1
+                        radius 0.013
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 -0.0215 -0.107
+                    children [
+                      Sphere {
+                        radius 0.012
+                      }
+                    ]
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.055
+                centerOfMass [
+                  0 -0.0215 -0.05
+                ]
+                inertiaMatrix [
+                  6.6e-05 6.6e-05 2e-05
+                  0 0 0
+                ]
+              }
+            }
+          }
+        ]
+        boundingObject Pose {
+          translation 0 0 -0.05125
+          children [
+            Capsule {
+              height 0.1025
+              radius 0.012
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 0.15
+        }
+      }
+    }
+    DEF BEEN_LA HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.1335 0.087 0
+      }
+      device [
+        RotationalMotor {
+          name "heup_LA"
+          maxTorque 3.5
+          minPosition -1.8
+          maxPosition 1.8
+        }
+        PositionSensor {
+          name "heup_LA_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.1335 0.087 0
+        name "dij_LA"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.25 0.72
+              roughness 0.75
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_blauw.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.14
+              roughness 0.85
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_zwart.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.75 0.75 0.78
+              roughness 0.35
+              metalness 0.6
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_L_zilver.stl"
+              ]
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 0.008 -0.1022
+            }
+            device [
+              RotationalMotor {
+                name "knie_LA"
+                maxTorque 3.5
+                minPosition -0.2
+                maxPosition 2.6
+              }
+              PositionSensor {
+                name "knie_LA_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0 0.008 -0.1022
+              name "scheen_LA"
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.12 0.12 0.14
+                    roughness 0.85
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_L_zwart.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.75 0.75 0.78
+                    roughness 0.35
+                    metalness 0.6
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_L_zilver.stl"
+                    ]
+                  }
+                }
+              ]
+              boundingObject Group {
+                children [
+                  Pose {
+                    translation 0 0.0215 -0.055
+                    children [
+                      Capsule {
+                        height 0.1
+                        radius 0.013
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0.0215 -0.107
+                    children [
+                      Sphere {
+                        radius 0.012
+                      }
+                    ]
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.055
+                centerOfMass [
+                  0 0.0215 -0.05
+                ]
+                inertiaMatrix [
+                  6.6e-05 6.6e-05 2e-05
+                  0 0 0
+                ]
+              }
+            }
+          }
+        ]
+        boundingObject Pose {
+          translation 0 0 -0.05125
+          children [
+            Capsule {
+              height 0.1025
+              radius 0.012
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 0.15
+        }
+      }
+    }
+    DEF BEEN_RA HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.1335 -0.087 0
+      }
+      device [
+        RotationalMotor {
+          name "heup_RA"
+          maxTorque 3.5
+          minPosition -1.8
+          maxPosition 1.8
+        }
+        PositionSensor {
+          name "heup_RA_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.1335 -0.087 0
+        name "dij_RA"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.25 0.72
+              roughness 0.75
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_blauw.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.14
+              roughness 0.85
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_zwart.stl"
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.75 0.75 0.78
+              roughness 0.35
+              metalness 0.6
+            }
+            geometry Mesh {
+              url [
+                "meshes/max_dij_R_zilver.stl"
+              ]
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 -0.008 -0.1022
+            }
+            device [
+              RotationalMotor {
+                name "knie_RA"
+                maxTorque 3.5
+                minPosition -0.2
+                maxPosition 2.6
+              }
+              PositionSensor {
+                name "knie_RA_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0 -0.008 -0.1022
+              name "scheen_RA"
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.12 0.12 0.14
+                    roughness 0.85
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_R_zwart.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.75 0.75 0.78
+                    roughness 0.35
+                    metalness 0.6
+                  }
+                  geometry Mesh {
+                    url [
+                      "meshes/max_scheen_R_zilver.stl"
+                    ]
+                  }
+                }
+              ]
+              boundingObject Group {
+                children [
+                  Pose {
+                    translation 0 -0.0215 -0.055
+                    children [
+                      Capsule {
+                        height 0.1
+                        radius 0.013
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 -0.0215 -0.107
+                    children [
+                      Sphere {
+                        radius 0.012
+                      }
+                    ]
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.055
+                centerOfMass [
+                  0 -0.0215 -0.05
+                ]
+                inertiaMatrix [
+                  6.6e-05 6.6e-05 2e-05
+                  0 0 0
+                ]
+              }
+            }
+          }
+        ]
+        boundingObject Pose {
+          translation 0 0 -0.05125
+          children [
+            Capsule {
+              height 0.1025
+              radius 0.012
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 0.15
+        }
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.31 0.142 0.05
+  }
+  physics Physics {
+    density -1
+    mass 0.72
+  }
+}

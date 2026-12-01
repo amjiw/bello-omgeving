@@ -2,6 +2,12 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.01 - week 7: bello.tijd(), meten tijdens bewegen, doolhof met doodlopende gang
+
+- Nieuw op het API-kaartje: `bello.tijd()` geeft de simulatietijd in seconden sinds de start (handig voor logboeken), en `bello.bij_elke_stap(functie, elke)` roept je functie elke `elke` seconden aan, ook terwijl Bello loopt, draait of wacht. Zo kun je meten tijdens een beweging. `bello.bij_elke_stap(None)` zet het weer uit. Laat je Bello binnen die functie bewegen, dan krijg je een duidelijke foutmelding.
+- Het doolhof van opdracht 2 heeft nu een doodlopende gang. Haal het opnieuw op via de link bij week 7 als je het al had.
+- Cursuspagina, week 7: de opdrachten zijn verduidelijkt (pinnen van het bordje, functienamen, wat er in de demo moet), met tips voor alle Webots- en Pico-opdrachten. Iedereen is eigenaar van minstens twee functies uit de module (kernfuncties, uitbreiding of eigen hulpfuncties).
+
 ## 2026.11.24 - map wereld is een Webots-project
 
 - De map `wereld` heeft nu de indeling van een Webots-project: je wereld staat in `wereld\worlds\mijn_wereld.wbt` (met `meshes` en `textures` ernaast) en er is een map `controllers\max_student` met alleen een melding. Webots op je laptop vindt daardoor de controller en geeft geen waarschuwing meer ("The controller directory has not been found") als je voorwerpen toevoegt. Druk op je laptop nog steeds niet op play: Bello's code draait in de browseromgeving.

@@ -1272,7 +1272,10 @@ else:
     is een mini-gait. Volgende week staat de échte Bello op tafel.</div>
   <div class="maxlink"><b>Onder de motorkap:</b> de servoconfiguratie van de echte Bello is
     letterlijk een dictionary (<code>servo_config.json</code> in het OpenRoboticDog-project):
-    per servo een ID, een nulpunt en een bereik. Zelfde datastructuur als jouw materialentabel.</div>
+    sleutels als <code>"front_servo_ids"</code> en <code>"rear_servo_ids"</code> (lists met
+    de servonummers 1–6 en 7–12), <code>"baudrate"</code> en de poort per servobus. Zelfde
+    datastructuur als jouw materialentabel: sleutel → waarde, en een waarde mag zelf een list zijn.
+    De nulpunten van de servo's staan apart, in een kalibratiebestand.</div>
 </section>
 
 <!-- ================= WEEK 6 ================= -->
@@ -1556,7 +1559,7 @@ plt.show()</code></pre>
 
   </details>
   <div class="maxlink"><b>Onder de motorkap:</b> de echte Bello is precies zo opgebouwd: een Pico-achtige
-    controller, twaalf servo's met elk een nulpunt en een bereik in een configuratie-dictionary, en een
+    controller, twaalf servo's waarvan de nummers en de bus in een configuratie-dictionary staan (de nulpunten in een kalibratie), en een
     IMU die de kantelhoek meet. Alles wat je deze week in het klein doet, gebeurt daar 50 keer per seconde.</div>
 </section>
 
@@ -2249,9 +2252,9 @@ while robot.step(timestep) != -1:
   <h2><span class="weeklabel">Week 10</span> Herkansing</h2>
   <p>Voor wie in week 9 onder de 5,5 uitkwam of het basisniveau op de individuele code-uitleg
      (criterium B2) niet haalde. Je hoort na de assessment precies wat er ontbreekt; je werkt dat bij
-     en doet in week 10 opnieuw de demo, de code-uitleg en de vragen, met dezelfde rubric. Wie bij
-     minder dan zes practica was, haalt eerst in overleg met de docent de gemiste weekopdrachten in.
-     Er is één herkansing.</p>
+     en doet in week 10 opnieuw de demo, de code-uitleg en de vragen, met dezelfde rubric. Herkansingen
+     van practica zijn in te halen door deel te nemen aan het practicum van een andere klas, dus de AB-
+     of CD-klas.</p>
 </section>
 
 <!-- ================= BEOORDELING ================= -->

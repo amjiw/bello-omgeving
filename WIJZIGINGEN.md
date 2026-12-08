@@ -2,6 +2,11 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.08b - Bello bleef soms hangen bij het starten
+
+- Soms startte de simulatie gepauzeerd: in de console stond alleen "Ik voer je programma uit: mijn_code.py" en daarna gebeurde er niets, ook niet na opslaan. Nu zet de omgeving de simulatie zelf aan zodra je programma start.
+- Had je dit probleem met een oudere versie? Druk op play (▶) in de 3D-viewer, of werk bij met `bijwerken.cmd`.
+
 ## 2026.12.08 - kleine verbeteringen op de cursuspagina
 
 - Week 5, "Onder de motorkap": `servo_config.json` van de echte Bello is nu goed beschreven. Er staan de servonummers voor en achter, de baudrate en de poorten in; de nulpunten van de servo's staan apart in een kalibratiebestand.

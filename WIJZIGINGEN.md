@@ -2,6 +2,11 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.08c - herstellen.cmd
+
+- Nieuw in je map `bello-omgeving`: `herstellen.cmd`, voor als de omgeving blijft haperen, ook na `bijwerken.cmd`. Hij haalt de nieuwste versie op, bewaart je hele werkmap in een map `backup_<datum>`, maakt de werkmap schoon en zet je eigen werk terug: `mijn_code.py` en bestanden die je zelf hebt gemaakt. Alle cursusbestanden komen vers uit de nieuwe versie. Je map `wereld`, je Pico-projecten en de AI-modellen blijven staan.
+- Zo krijg je `herstellen.cmd`: download de zip opnieuw via de link op de cursuspagina en pak hem uit over je bestaande map `bello-omgeving`; je `.env` blijft staan. Daarna haalt `bijwerken.cmd` bij elke update ook de nieuwste `herstellen.cmd` op.
+
 ## 2026.12.08b - Bello bleef soms hangen bij het starten
 
 - Soms startte de simulatie gepauzeerd: in de console stond alleen "Ik voer je programma uit: mijn_code.py" en daarna gebeurde er niets, ook niet na opslaan. Nu zet de omgeving de simulatie zelf aan zodra je programma start.

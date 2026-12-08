@@ -10,6 +10,9 @@ if exist docker-compose.nieuw (
 ) else (
   echo   geen verbinding met GitHub, ik gebruik de huidige docker-compose.yml
 )
+rem herstellen.cmd meenemen (bestaat pas sinds 2026.12.08c)
+curl -fsSL -o herstellen.nieuw https://raw.githubusercontent.com/amjiw/bello-omgeving/main/herstellen.cmd
+if exist herstellen.nieuw move /y herstellen.nieuw herstellen.cmd >nul
 echo Nieuwste versie ophalen...
 docker compose --profile pico pull
 if errorlevel 1 (

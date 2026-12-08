@@ -42,6 +42,7 @@ kopiëren en in `.env` achter `GROQ_API_KEY=` plakken, opslaan, dan `stoppen.cmd
 | Stoppen | `stoppen.cmd`, of de container stoppen in Docker Desktop |
 | Nieuwe versie van de docent ophalen | `bijwerken.cmd` (je eigen code blijft staan) |
 | Het gaat mis | `diagnose.cmd` maakt een zip; stuur die naar de docent |
+| Blijft het misgaan, ook na bijwerken | `herstellen.cmd`: bewaart je werk in een map `backup_<datum>`, zet alle cursusbestanden vers neer en zet je eigen werk terug |
 | Lokale AI aan/uit (alleen met 16 GB RAM) | `ai_lokaal_aan.cmd` / `ai_lokaal_uit.cmd` |
 
 Je code staat veilig in een Docker-volume (`max_werk`). Een nieuwe versie van de omgeving

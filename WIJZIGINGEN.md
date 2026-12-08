@@ -2,6 +2,11 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.08 - kleine verbeteringen op de cursuspagina
+
+- Week 5, "Onder de motorkap": `servo_config.json` van de echte Bello is nu goed beschreven. Er staan de servonummers voor en achter, de baudrate en de poorten in; de nulpunten van de servo's staan apart in een kalibratiebestand.
+- Week 10: een gemist practicum haal je in door mee te doen met het practicum van een andere klas (AB of CD).
+
 ## 2026.12.01b - MPU6050 op I2C0, tips voor de emulator
 
 - De MPU6050 op GP4/GP5 hoort bij I2C0, niet bij I2C1. Gebruik `I2C(0, sda=Pin(4), scl=Pin(5))`; met `I2C(1, ...)` geeft de Pico "bad SCL pin". De cursuspagina en `pico/mpu6050.py` zijn verbeterd. De pinnen blijven hetzelfde.

@@ -30,6 +30,14 @@ Vang "07_console.log"        { docker compose exec -T max tail -c 100000 /opt/vi
 Vang "08_tutor_log.jsonl"    { docker compose exec -T max sh -c "tail -n 200 /werk/tutor/log.jsonl 2>/dev/null" }
 Vang "09_mijn_code.py"       { docker compose exec -T max cat /werk/controllers/max_student/mijn_code.py }
 Vang "10_poorten.txt"        { netstat -ano | Select-String ":8000|:8080|:8090|:1234|:1883|:9001|:7071|:3080" }
+# Ruwe Webots-uitvoer; docker cp werkt ook als de container gestopt is (bv. na een crash)
+Vang "11_webots_raw.log"     {
+    $id = docker compose ps -aq max
+    $tmp = Join-Path $env:TEMP "bello_webots_raw_$stempel.log"
+    docker cp "${id}:/tmp/webots_raw.log" $tmp | Out-Null
+    Get-Content $tmp -Tail 400
+    Remove-Item $tmp -ErrorAction SilentlyContinue
+}
 Copy-Item docker-compose.yml $map -ErrorAction SilentlyContinue
 
 $zip = Join-Path $hier "diagnose_$stempel.zip"

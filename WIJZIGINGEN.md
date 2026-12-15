@@ -2,6 +2,11 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.15 - de omgeving blijft werken als de simulatie crasht
+
+- Als Webots (de 3D-simulatie) vastliep, stopte de hele omgeving: de startpagina, de editor en de tutor waren dan ook weg (`localhost` werkte niet meer). Nu start de simulatie zichzelf opnieuw en blijft de rest gewoon werken.
+- `diagnose.cmd` stuurt nu ook de uitvoer van Webots mee, zodat de docent kan zien waarom de simulatie stopt. Download de zip opnieuw om de nieuwe `diagnose.cmd` te krijgen.
+
 ## 2026.12.08c - herstellen.cmd
 
 - Nieuw in je map `bello-omgeving`: `herstellen.cmd`, voor als de omgeving blijft haperen, ook na `bijwerken.cmd`. Hij haalt de nieuwste versie op, bewaart je hele werkmap in een map `backup_<datum>`, maakt de werkmap schoon en zet je eigen werk terug: `mijn_code.py` en bestanden die je zelf hebt gemaakt. Alle cursusbestanden komen vers uit de nieuwe versie. Je map `wereld`, je Pico-projecten en de AI-modellen blijven staan.

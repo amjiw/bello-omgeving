@@ -2,6 +2,11 @@
 
 Nieuwste bovenaan. Bijwerken: dubbelklik op `bijwerken.cmd` (je eigen `mijn_code.py` blijft staan).
 
+## 2026.12.15b - de simulatie start ook op een tragere laptop
+
+- Op sommige laptops crashte de simulatie bij het starten steeds opnieuw, soms wel tien keer achter elkaar, voordat Bello verscheen. Nu wacht de omgeving tot Bello's wereld helemaal geladen is en maakt pas daarna verbinding.
+- De 3D-viewer toont "Bello's wereld wordt geladen..." zolang de wereld nog laadt en verbindt daarna vanzelf. Herlaad de pagina niet zolang die melding er staat; op een trage laptop kan het laden een minuut duren.
+
 ## 2026.12.15 - de omgeving blijft werken als de simulatie crasht
 
 - Als Webots (de 3D-simulatie) vastliep, stopte de hele omgeving: de startpagina, de editor en de tutor waren dan ook weg (`localhost` werkte niet meer). Nu start de simulatie zichzelf opnieuw en blijft de rest gewoon werken.

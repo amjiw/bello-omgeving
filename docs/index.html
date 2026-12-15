@@ -1331,6 +1331,30 @@ while True:
     led.toggle()
     time.sleep(0.5)         # halve seconde wachten</code></pre>
 
+  <div class="letop"><b>In de emulator (Velxio) zie je de onboard-LED niet.</b> <code>Pin(25)</code> en
+    <code>Pin("LED")</code> geven daar geen foutmelding en je programma draait gewoon, maar het lampje op het
+    plaatje van de Pico gaat nooit aan. Op een echte Pico werkt voorbeeld 2 wel. In de emulator laat je
+    daarom de oog-LED's van Bello knipperen: die zitten in het Bello-project (tegel 4) al aangesloten op GP15
+    en GP14, via 330 ohm naar GND. Zie je ook daar niets? Kijk dan onder OUTPUT: een melding als
+    <i>"connected on only one side"</i> betekent dat een draad niet goed vastzit.</div>
+
+<span class="codetitel">voorbeeld 2b — blink_ogen.py (Pico in de emulator): knipperen met Bello's ogen</span>
+<pre><code>from machine import Pin
+from time import sleep
+
+oog_links  = Pin(15, Pin.OUT)   # LED-ogen van het Bello-project (tegel 4)
+oog_rechts = Pin(14, Pin.OUT)
+
+print("knipperen gestart")      # zie je dit in de console, dan draait je programma
+
+while True:
+    oog_links.on()
+    oog_rechts.off()
+    sleep(0.5)
+    oog_links.off()
+    oog_rechts.on()
+    sleep(0.5)</code></pre>
+
 <span class="codetitel">voorbeeld 3 — ogen_noodstop.py (Pico op de fysieke Bello)</span>
 <pre><code>from machine import Pin
 import time
